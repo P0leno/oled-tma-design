@@ -19,13 +19,18 @@ Complete visual effects, WebGL shaders, scroll-activated blur, and open/close tr
 | **Split-Word Title (`<h1>`)** | `0.4s cubic-bezier(0.23, 1, 0.32, 1)` (`opacity: 0; translateY(6px) -> 0`) | Replaced on route change (`key={route}`) | Per-token stagger (`calc(var(--delay) + var(--index) * var(--stagger))`) |
 | **Voice Assistant Overlay** | `0.2s` fade-in + orb render | `0.36s cubic-bezier(0.55, 0, 1, 0.45)` fade-out + orb `scale(.55)` + controls `translateY(16px)` | Clean staged teardown |
 | **Copy-ID Pill Morph** | `0.4s cubic-bezier(0.34, 1.56, 0.64, 1)` (`scale(.3) rotate(-30deg) -> none`) | Reverts after `1800ms` | Pill turns `--ui-confirm` (`#4fb772` / `#4fb7722e`) |
+| **Skeleton Shimmer** | `1.2s linear infinite` (`-160px -> calc(100% + 160px)`) or `1.3s` `250%` sweep | Fades out on data load | `.skeleton-tile` (`#232327` / `#303036`), `.tma-skeleton-wide` (`#151517` / `#232327`) |
+| **Gradient Text Reveal** | `0.9s cubic-bezier(0.33, 1, 0.68, 1)` (`mask-position: 100% -> 0`) | — | `.animate-text-reveal` (`linear-gradient(90deg,#000 45%,#0000 55%)`) |
+| **Top Toast** | `0.38s cubic-bezier(0.22, 1, 0.36, 1)` (`translateY(-100% - safe-top - 24px) -> 0`) | `0.28s` upward exit | `.toast-in` / `.toast-out` |
+| **Button Hourglass** | `3.03s steps(91, end) infinite` (`translateX(-1638px)`) | — | `18×18` sprite sheet inside busy CTA buttons |
+| **Error & Pulse Feedback** | `.animate-shake` (`-8px, 7px, -5px, 3px`) / `.animate-pick-pulse` (`1.4s`) | — | Input errors and style-selection pulse |
 
 ---
 
 ## 2. Profile Hero Backdrops & Halo Micro-Animations
 
 ### A. `commerce` Profile *(Default)*
-- **Blurred User Avatar Backdrop**: `photo_url` / `avatar_url` stretched `scale-125 object-cover blur-[44px] opacity-70` (`bottom: -80px`), faded via `from-transparent via-base/40 to-base`.
+- **Blurred User Avatar Backdrop**: `photo_url` / `avatar_url` scaled `scale-125 object-cover blur-[44px] opacity-70` (`bottom: -80px`), faded via `from-transparent via-base/40 to-base`.
 - **Concentric Gift Pattern Rings**: 4 rings centered at `calc(var(--safe-top) + 62px)` (`r: 84/128/172/216`, `n: 8/12/16/20`, `alpha: 0.20 -> 0.08`, half-step angular offset) using `mask-image` + dynamic `setHeaderColor()`.
 - **Orbiting Collectible Items**: Staggered `70ms * index` fade-in icons with per-item radial glows.
 

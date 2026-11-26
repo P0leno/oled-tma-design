@@ -46,9 +46,12 @@
 
 ---
 
-## 3. Interactive Tool & Checkout Screens
+## 3. Interactive Tool, Checker, Support & Checkout Screens
 - **API key sheet**: paper-textured banner, `.flow-dot` track, FX rate, expandable model accordions with copyable monospace slugs, tool/OS CLI tabs, sticky CTA + share.
-- **AI generator sheet**: mode toggle, textarea + chips, `2`-col style cards.
+- **AI generator sheet**: mode toggle, textarea (`.animate-text-reveal` on style injection) + `.tma-prompt-chip` pills, `2`-col masonry style cards.
 - **Maker sheet**: 3-step progress bar + `3`-col animated previews.
-- **Topup**: full-screen (`commerce`, dock hidden, `BackButton`) with `0 ₽` input, 4 presets, method rows; or bottom sheet (`minimal`) with `linear()` digit-roll.
+- **Topup**: full-screen (`commerce`, dock hidden, `BackButton`) with `0 ₽` input, 4 presets, `.tma-method-row` list; or bottom sheet (`minimal`) with `linear()` digit-roll.
+- **Checker**: `58px` `.tma-checker-form` pill (`#151517 -> #1c1c1f`), `44px` circular `↑` button, limit badge (`#ffffff0f` / `#ffb02024` / `#e5484d24`), `.tma-checker-plate` (`rounded-[24px] p-[18px]`) with horizontal gauge + ticks + `2`-col mini stat plates, `.tma-age-aged` (`#46d36d`) / `.tma-age-fresh` (`#ffb020`).
+- **Support Chat**: `.tma-support-round` `40px` header buttons, hours pill, `.tma-support-chip` quick-topics, `.tma-chat-mine` (`rounded-[20px]`) bubbles, pinned composer.
+- **Orders & History**: `.tma-order-row` (`#8080801a rounded-xl`, `[data-best]` `#4fb77224`), `.tma-order-pill` (`#4f8ef729 #5aa0ff`), `.tma-snackbar` (`#242424f0 blur(25px)`).
 - **Voice overlay**: `#000` full-screen, FBM cloud orb, `.voice-thinking` shimmer, mic-off + `×` circles.

@@ -357,3 +357,125 @@
 .tma-profile-line + .tma-profile-line {
   border-top: 1px solid var(--ui-separator);
 }
+
+/* 10. Hero Avatar Glass Ring */
+.tma-hero-avatar {
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 150ms ease;
+}
+.tma-hero-avatar:active {
+  transform: scale(0.9);
+}
+
+/* 11. Snackbar / Floating Toast */
+.tma-snackbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 26px;
+  background: var(--toast-background, #242424f0);
+  color: var(--toast-text, #ededed);
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+  touch-action: pan-y;
+}
+
+/* 12. Checker Input Stage, Gauge Plate & Age Badges */
+.tma-checker-form {
+  display: flex;
+  align-items: center;
+  height: 58px;
+  padding: 0 7px 0 18px;
+  border-radius: 9999px;
+  background: var(--color-tile, #151517);
+  transition: background 0.2s ease;
+}
+.tma-checker-form:focus-within {
+  background: #1c1c1f;
+}
+.tma-checker-plate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--color-tile, #151517);
+  color: var(--ui-text);
+  text-align: left;
+}
+.tma-age-aged { color: #46d36d; }
+.tma-age-fresh { color: #ffb020; }
+
+/* 13. Support Chat Bubbles, Chips & Round Buttons */
+.tma-support-round {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sheet-card);
+  color: var(--ui-text);
+  transition: transform 150ms ease, background 200ms ease;
+}
+.tma-support-round:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.tma-support-chip {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--sheet-card);
+  color: var(--ui-text);
+  font-size: 13.5px;
+}
+.tma-chat-mine {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: var(--sheet-card);
+}
+
+/* 14. Order Spec List Rows & Prompt Chips */
+.tma-order-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #8080801a;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.tma-order-row[data-best="true"] {
+  background: #4fb77224;
+  color: var(--ui-confirm);
+}
+.tma-order-pill {
+  padding: 3px 11px;
+  border-radius: 9999px;
+  background: #4f8ef729;
+  color: #5aa0ff;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.tma-prompt-chip {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-tile);
+  color: var(--color-ink-dim);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: transform 150ms ease;
+}
+.tma-prompt-chip:active {
+  transform: scale(0.95);
+}

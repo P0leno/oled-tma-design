@@ -26,13 +26,13 @@ const PRODUCTS: ProductItem[] = [
     progress: 0,
     accent: "#4da6ff",
     description: [
-      { heading: "Что входит:", body: "Gemini Pro, Deep Research, VEO, 400 GB облака — подписка на 6 месяцев." },
+      { heading: "Что входит:", body: "Подписка Pro, Deep Research и расширенное облако на 6 месяцев." },
       { heading: "Как получить?", body: "После оплаты бот выдаст ссылку на страницу активации." },
     ],
   },
   {
-    id: "claude",
-    title: "Claude API для любых агентов",
+    id: "api",
+    title: "API Key для любых агентов",
     price: 149,
     priceLabel: "от 149 ₽",
     stockLabel: "∞",
@@ -40,12 +40,12 @@ const PRODUCTS: ProductItem[] = [
     progress: 100,
     accent: "#e07a5f",
     description: [
-      { heading: "Что входит:", body: "Единый API-ключ для Claude Code, Cursor, Codex и OpenCode по ценам Anthropic." },
+      { heading: "Что входит:", body: "Единый API-ключ для IDE и CLI-агентов с прозрачным расходом токенов." },
     ],
   },
   {
-    id: "chatgpt-go",
-    title: "ChatGPT GO 1 месяц",
+    id: "plus",
+    title: "Plus подписка 1 месяц",
     price: 699,
     priceLabel: "699 ₽",
     stockLabel: "4 шт",
@@ -60,7 +60,7 @@ const PRODUCTS: ProductItem[] = [
   },
   {
     id: "aiphoto",
-    title: "Создать/редакт фото GPT Image",
+    title: "Генерация и ретушь фото",
     price: 10,
     priceLabel: "от 10 ₽",
     stockLabel: "∞",
@@ -68,7 +68,7 @@ const PRODUCTS: ProductItem[] = [
     progress: 100,
     accent: "#efb146",
     description: [
-      { heading: "Как работает:", body: "Выберите стиль (PS2, 80-е, 16-bit) или опишите сцену — результат придёт в чат без сжатия." },
+      { heading: "Как работает:", body: "Выберите стиль (PS2, 80-е, 16-bit) или опишите сцену — файл придёт без сжатия." },
     ],
   },
 ];
@@ -115,21 +115,19 @@ const MINIMAL_TABS = [
 ];
 
 /**
- * Interactive reference storefront defaulting to Shop (commerceshop.ru)
- * with live variant switcher (Commerce <-> Minimal):
- * - Commerce (default): 3+1 frosted dock (drag-scrub + stretch + pill tint-shift) + detached Profile button + Voice Orb
- * - Minimal (variant): unified 3-tab glass pill + sticky header + 8-step scroll blur + Loyalty XP card
- * - Open & close animated .rich-quote Product Sheet + [data-shine="true"] CTA
+ * Interactive reference storefront implementing commerce (default) and minimal variations:
+ * - Commerce: 3+1 frosted dock (pointer scrub + 420ms slide + scale(0.92) press) + detached Profile button
+ * - Minimal: unified 3-tab glass pill + sticky header + 8-step scroll blur (.tma-topblur)
+ * - 1-to-1 Hero card, 2x2 bg-tile grid, .rich-quote sheet with open/close animations & share circle
  */
 export function TmaStorefrontDemo() {
   const [variant, setVariant] = useState<Variant>("commerce");
-  // tab: 0=Shop, 1=Purchases, 2=About (Commerce), 3=Profile
+  // tab: 0=Shop, 1=Purchases, 2=About (commerce), 3=Profile
   const [tab, setTab] = useState<0 | 1 | 2 | 3>(0);
   const [dragProgress, setDragProgress] = useState<number | null>(null);
-  const [isStretching, setIsStretching] = useState(false);
+  const [pressedIdx, setPressedIdx] = useState<number | null>(null);
   const dockRef = useRef<HTMLDivElement | null>(null);
   const dragStartRef = useRef<{ x: number; moved: boolean } | null>(null);
-  const prevTabRef = useRef(tab);
 
   const [selected, setSelected] = useState<ProductItem | null>(null);
   const [closingSheet, setClosingSheet] = useState(false);
@@ -139,15 +137,6 @@ export function TmaStorefrontDemo() {
 
   const activePillTabs = variant === "commerce" ? COMMERCE_TABS : MINIMAL_TABS;
   const pillIndex = activePillTabs.findIndex((t) => t.id === tab);
-
-  useEffect(() => {
-    if (prevTabRef.current !== tab) {
-      setIsStretching(true);
-      const timer = setTimeout(() => setIsStretching(false), 240);
-      prevTabRef.current = tab;
-      return () => clearTimeout(timer);
-    }
-  }, [tab]);
 
   useEffect(() => {
     let raf = 0;
@@ -183,6 +172,12 @@ export function TmaStorefrontDemo() {
   };
 
   const handleDockPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const grid = dockRef.current;
+    if (!grid) return;
+    const rect = grid.getBoundingClientRect();
+    const cellW = rect.width / activePillTabs.length;
+    const idx = Math.max(0, Math.min(activePillTabs.length - 1, Math.floor((e.clientX - rect.left) / cellW)));
+    setPressedIdx(idx);
     dragStartRef.current = { x: e.clientX, moved: false };
   };
 
@@ -196,12 +191,15 @@ export function TmaStorefrontDemo() {
     const rect = grid.getBoundingClientRect();
     const cellW = rect.width / activePillTabs.length;
     const relX = e.clientX - rect.left - cellW / 2;
-    setDragProgress(Math.max(0, Math.min(activePillTabs.length - 1, relX / cellW)));
+    const clamped = Math.max(0, Math.min(activePillTabs.length - 1, relX / cellW));
+    setPressedIdx(Math.round(clamped));
+    setDragProgress(clamped);
   };
 
   const handleDockPointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
     const start = dragStartRef.current;
     dragStartRef.current = null;
+    setPressedIdx(null);
     if (!start?.moved || dragProgress === null) {
       setDragProgress(null);
       return;
@@ -226,7 +224,6 @@ export function TmaStorefrontDemo() {
 
   const currentSlideIdx = dragProgress ?? (pillIndex === -1 ? 0 : pillIndex);
   const pillVisible = dragProgress !== null || pillIndex !== -1;
-  const pillStretching = dragProgress !== null || isStretching;
 
   return (
     <div className="sv relative mx-auto min-h-[100dvh] max-w-[430px] overflow-x-clip bg-base text-[var(--color-ink)]">
@@ -235,7 +232,7 @@ export function TmaStorefrontDemo() {
         <i /><i /><i /><i /><i /><i /><i /><i />
       </div>
 
-      {/* Variation Switcher Bar (for previewing Commerce default vs Minimal variant) */}
+      {/* Variation Switcher Bar */}
       <div className="sticky top-0 z-20 flex items-center justify-between px-4 pt-2 pb-1">
         {variant === "minimal" ? (
           <div className="flex items-center gap-2.5">
@@ -277,14 +274,14 @@ export function TmaStorefrontDemo() {
               <div className="relative flex h-full flex-col justify-between">
                 <div className="flex items-start justify-between">
                   <span className="text-[17px] font-bold tracking-[-0.02em] text-white">
-                    {variant === "commerce" ? "Shop" : ""}
+                    {variant === "commerce" ? "Digital Shop" : ""}
                   </span>
                   <div className="flex items-center gap-2">
                     <button type="button" aria-label="Обои" className="tma-hero-glass-btn text-xs">🖼</button>
                     <button
                       type="button"
                       onClick={() => handleSelectTab(3)}
-                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4da6ff] text-xs font-bold text-white shadow-[var(--shadow-stack)]"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4da6ff] text-xs font-bold text-white ring-1 ring-white/[0.05] shadow-[0_4px_14px_rgba(0,0,0,0.45)] transition-transform active:scale-90"
                     >
                       UI
                     </button>
@@ -357,10 +354,10 @@ export function TmaStorefrontDemo() {
         {tab === 2 && (
           <section className="animate-fade-up flex flex-col items-center pt-6 text-center">
             <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[var(--color-surface)] text-2xl">✦</div>
-            <h2 className="mt-3 text-2xl font-bold">Shop</h2>
+            <h2 className="mt-3 text-2xl font-bold">Digital Shop</h2>
             <p className="text-sm text-[var(--color-ink-dim)]">магазин цифровых товаров</p>
             <div className="mt-5 grid w-full max-w-xs grid-cols-4 gap-3 text-xs text-[var(--color-ink-dim)]">
-              {["Канал", "YouTube", "На чай", "Саппорт"].map((item) => (
+              {["Канал", "Видео", "На чай", "Саппорт"].map((item) => (
                 <div key={item} className="flex flex-col items-center gap-1.5">
                   <span className="h-12 w-12 rounded-full bg-[var(--color-tile)] ring-1 ring-white/[0.06]" />
                   <span>{item}</span>
@@ -387,10 +384,10 @@ export function TmaStorefrontDemo() {
               </div>
               <h2 className="mt-3 text-[28px] font-bold tracking-[-0.03em]">Demo User</h2>
               <p className="text-[15px] text-[var(--color-ink-dim)]">@demo_handle</p>
-              <button type="button" className="tma-frosted-pill mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 text-[15px] font-semibold">
-                <span className="text-white/70">Баланс:</span>
+              <button type="button" className="tma-frosted-pill tma-frosted-pill--on-media mt-3">
+                <span className="text-white/75">Баланс:</span>
                 <span>0 ₽</span>
-                <span className="text-white/50">›</span>
+                <span className="text-white/70">›</span>
               </button>
             </div>
 
@@ -405,32 +402,28 @@ export function TmaStorefrontDemo() {
 
             {/* 2x2 Bento Stats Grid */}
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-[20px] bg-[var(--color-tile)] p-3.5 ring-1 ring-white/[0.05]">
-                <p className="text-xs text-[var(--color-ink-dim)]">Покупок</p>
-                <p className="mt-1 text-2xl font-bold">0</p>
-                <p className="mt-0.5 text-[11px] text-[var(--color-ink-faint)]">за 30 дней — ни одной</p>
+              <div className="tma-bento-tile">
+                <p className="text-[12.5px] text-[var(--color-ink-dim)]">Покупок</p>
+                <p className="mt-1.5 text-[19px] font-semibold tracking-[-0.02em] tabular-nums">0</p>
+                <p className="mt-1 text-[12px] text-[var(--color-ink-faint)]">за 30 дней — ни одной</p>
               </div>
-              <div className="rounded-[20px] bg-[var(--color-tile)] p-3.5 ring-1 ring-white/[0.05]">
-                <p className="text-xs text-[var(--color-ink-dim)]">Потрачено</p>
-                <p className="mt-1 text-2xl font-bold">0 ₽</p>
-                <p className="mt-0.5 text-[11px] text-[var(--color-ink-faint)]">пока без покупок</p>
+              <div className="tma-bento-tile">
+                <p className="text-[12.5px] text-[var(--color-ink-dim)]">Потрачено</p>
+                <p className="mt-1.5 text-[19px] font-semibold tracking-[-0.02em] tabular-nums">0 ₽</p>
+                <p className="mt-1 text-[12px] text-[var(--color-ink-faint)]">пока без покупок</p>
               </div>
-              <div className="rounded-[20px] bg-[var(--color-tile)] p-3.5 ring-1 ring-white/[0.05]">
-                <p className="text-xs text-[var(--color-ink-dim)]">С нами</p>
-                <p className="mt-1 text-2xl font-bold">1 день</p>
-                <p className="mt-0.5 text-[11px] text-[var(--color-ink-faint)]">новичок</p>
+              <div className="tma-bento-tile">
+                <p className="text-[12.5px] text-[var(--color-ink-dim)]">С нами</p>
+                <p className="mt-1.5 text-[19px] font-semibold tracking-[-0.02em] tabular-nums">1 день</p>
+                <p className="mt-1 text-[12px] text-[var(--color-ink-faint)]">новичок</p>
               </div>
-              <button
-                type="button"
-                onClick={copyId}
-                className="rounded-[20px] bg-[var(--color-tile)] p-3.5 text-left ring-1 ring-white/[0.05] active:scale-[0.97]"
-              >
-                <div className="flex items-center justify-between text-xs text-[var(--color-ink-dim)]">
+              <button type="button" onClick={copyId} className="tma-bento-tile">
+                <div className="flex items-center justify-between text-[12.5px] text-[var(--color-ink-dim)]">
                   <span>ID</span>
                   <span className={copiedId ? "text-[var(--ui-confirm)]" : ""}>{copiedId ? "✓" : "⧉"}</span>
                 </div>
-                <p className="mt-1 text-xl font-bold tabular-nums">100042</p>
-                <p className="mt-0.5 text-[11px] text-[var(--color-ink-faint)]">нужен для поддержки</p>
+                <p className="mt-1.5 text-[19px] font-semibold tracking-[-0.02em] tabular-nums">100042</p>
+                <p className="mt-1 text-[12px] text-[var(--color-ink-faint)]">нужен для поддержки</p>
               </button>
             </div>
           </section>
@@ -474,8 +467,8 @@ export function TmaStorefrontDemo() {
 
             <div className="mt-4 flex flex-col gap-2.5">
               {selected.description.map((block) => (
-                <div key={block.heading} className="rich-quote relative overflow-hidden rounded-2xl p-3 pl-4 text-sm">
-                  <span className="rich-quote-bar absolute inset-y-0 left-0 w-1" aria-hidden="true" />
+                <div key={block.heading} className="rich-quote">
+                  <span className="rich-quote-bar" aria-hidden="true" />
                   <p className="font-semibold text-[var(--ui-text)]">{block.heading}</p>
                   <p className="mt-0.5 leading-snug text-[var(--ui-text-2)]">{block.body}</p>
                 </div>
@@ -518,7 +511,7 @@ export function TmaStorefrontDemo() {
                 <div
                   aria-hidden="true"
                   className={`tma-dock-3p1-selector ${pillVisible ? "opacity-100" : "opacity-0"} ${
-                    pillStretching ? "is-stretching" : ""
+                    pressedIdx !== null && pressedIdx === Math.round(currentSlideIdx) ? "is-pressed" : ""
                   } ${dragProgress !== null ? "is-dragging" : ""}`}
                   style={{ transform: `translate3d(${currentSlideIdx * 100}%, 0, 0)` }}
                 >
@@ -557,21 +550,12 @@ export function TmaStorefrontDemo() {
       ) : (
         <div className="tma-dock">
           <nav
-            ref={dockRef}
             className="tma-dock-bar"
             aria-label="Навигация"
+            data-compact={scrolled ? "true" : undefined}
             style={{ ["--n" as string]: MINIMAL_TABS.length, ["--i" as string]: currentSlideIdx }}
-            onPointerDown={handleDockPointerDown}
-            onPointerMove={handleDockPointerMove}
-            onPointerUp={handleDockPointerEnd}
-            onPointerCancel={handleDockPointerEnd}
           >
-            <span
-              aria-hidden="true"
-              className={`tma-dock-plate ${pillStretching ? "is-stretching" : ""} ${
-                dragProgress !== null ? "is-dragging" : ""
-              }`}
-            />
+            <span aria-hidden="true" className="tma-dock-plate" />
             {MINIMAL_TABS.map(({ id, label, Icon }) => (
               <button
                 key={id}
