@@ -1,4 +1,4 @@
-/* Sherdrop (sher.wtf) + Striver Shop (.sv) OLED Tokens + Quark 4-Layer Dock Shell */
+/* Sherdrop (sher.wtf) + Striver Shop (.sv) OLED Tokens + Original Glass Dock with Stretch Physics */
 
 :root {
   color-scheme: dark;
@@ -80,149 +80,153 @@
   padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
 }
 
-/* Quark 4-Layer Tab Bar Architecture (with Sherdrop/Striver OLED Monochrome Look) */
-/* Layer 0: Fixed Bottom Anchor */
-.tma-dock-wrapper {
+/* Original Sherdrop Glass Dock Look + Quark Stretch & Tint-Shift Motion */
+.tma-dock {
   position: fixed;
-  bottom: 0;
   left: 0;
   right: 0;
-  z-index: 100;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  z-index: 10;
   display: flex;
   justify-content: center;
-  align-items: flex-end;
-  gap: 10px;
-  padding: 0 12px calc(12px + env(safe-area-inset-bottom, 0px));
   pointer-events: none;
 }
 
-/* Layer 1: Bottom Fade Curtain beneath the Floating Pill */
-.tma-dock-fade {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 96px;
-  z-index: 99;
-  pointer-events: none;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 50%, transparent 100%);
-}
-
-/* Layer 2: Floating Glass Pill */
-.tma-dock-pill {
+.tma-dock-bar {
   --n: 3;
+  --cw: min(92px, calc((100vw - 32px) / var(--n)));
+  --ch: 60px;
+  --icon: 30px;
   pointer-events: auto;
   position: relative;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  max-width: 296px;
-  height: 62px;
+  display: grid;
+  grid-template-columns: repeat(var(--n), var(--cw));
   padding: 4px;
   border-radius: 999px;
-  background: rgba(18, 18, 20, 0.78);
-  -webkit-backdrop-filter: blur(25px) saturate(180%);
-  backdrop-filter: blur(25px) saturate(180%);
-  border: 0.5px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
-    0 12px 36px rgba(0, 0, 0, 0.6);
-  box-sizing: border-box;
+  background: #12121299;
+  border-top: 1px solid #ffffff0d;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  touch-action: none;
+  transition: grid-template-columns 0.42s cubic-bezier(0.32, 1.25, 0.5, 1);
 }
 
-/* Layer 3: Sliding & Stretching Liquid Selector */
-.tma-dock-selector {
+.tma-dock-bar[data-compact="true"] {
+  --cw: min(64px, calc((100vw - 32px) / var(--n)));
+  --ch: 46px;
+  --icon: 26px;
+}
+
+/* Active Pill Plate: keeps Sherdrop #252525 look at rest, stretches + shifts tint while dragging/sliding */
+.tma-dock-plate {
   position: absolute;
   top: 4px;
-  bottom: 4px;
   left: 4px;
-  width: calc((100% - 8px - (var(--n) - 1) * 6px) / var(--n));
+  width: var(--cw);
+  height: var(--ch);
   border-radius: 999px;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%),
-    var(--ui-card-raised);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  backdrop-filter: blur(14px) saturate(150%);
-  border: 0.5px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.22),
-    0 2px 10px rgba(0, 0, 0, 0.35);
-  transition: transform 320ms cubic-bezier(0.34, 1.3, 0.64, 1), opacity 160ms ease;
+  background: var(--ui-card-raised);
   transform-origin: center center;
+  transform: translate3d(calc(var(--i, 0) * var(--cw)), 0, 0) scale(1);
   pointer-events: none;
-  z-index: 1;
+  transition:
+    transform 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
+    width 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
+    height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
 }
 
-.tma-dock-selector.is-stretching {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.3),
-    0 4px 14px rgba(0, 0, 0, 0.45);
+.tma-dock-plate.is-stretching {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 18px rgba(255, 255, 255, 0.08);
+  transform: translate3d(calc(var(--i, 0) * var(--cw)), 0, 0) scaleX(1.08) scaleY(0.95);
 }
 
-/* Layer 4: Tab Items + Active Icon Lift */
-.tma-dock-item {
+.tma-dock-plate.is-dragging {
+  transition:
+    width 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
+    height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.tma-dock-tab {
   position: relative;
   z-index: 2;
-  flex: 1;
-  height: 100%;
+  height: var(--ch);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  border: none;
+  gap: 3px;
+  padding: 0;
+  border: 0;
   border-radius: 999px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.48);
+  color: var(--ui-hint);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
   cursor: pointer;
-  padding: 0;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: color 180ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition:
+    color 0.2s ease,
+    height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
+    gap 0.3s ease;
 }
 
-.tma-dock-item:active {
-  transform: scale(0.93);
-}
-
-.tma-dock-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  transition: transform 260ms cubic-bezier(0.34, 1.35, 0.64, 1), color 180ms ease;
-}
-
-.tma-dock-item.active {
+.tma-dock-tab.active {
   color: var(--ui-text);
 }
 
-.tma-dock-item.active .tma-dock-icon {
-  transform: scale(1.08) translateY(-1px);
+.tma-dock-icon {
+  display: grid;
+  place-items: center;
+  width: var(--icon);
+  height: var(--icon);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.35, 0.64, 1),
+    width 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
+    height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1);
+}
+
+.tma-dock-tab:active .tma-dock-icon {
+  transform: scale(0.92);
+}
+
+.tma-dock-tab.active .tma-dock-icon {
+  transform: scale(1.06) translateY(-1px);
 }
 
 .tma-dock-label {
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.01em;
   white-space: nowrap;
+  max-height: 16px;
+  line-height: 16px;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.2s ease;
 }
 
-[data-os="android"] .tma-dock-pill,
-[data-os="android"] .tma-dock-selector {
+.tma-dock-bar[data-compact="true"] .tma-dock-tab {
+  gap: 0;
+}
+
+.tma-dock-bar[data-compact="true"] .tma-dock-label {
+  opacity: 0;
+  max-height: 0;
+}
+
+[data-lite="true"] .tma-dock-bar,
+[data-os="android"] .tma-dock-bar {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: #141416;
+  background: #121212f5;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tma-dock-selector {
-    transition: transform 0.01ms !important;
+  .tma-dock-plate {
+    transition: none;
   }
 }

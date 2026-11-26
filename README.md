@@ -56,15 +56,15 @@ git clone https://github.com/P0leno/sherdrop-tma-design.git .agents/skills/sherd
 
 | Файл | Назначение |
 |---|---|
-| [`SKILL.md`](./SKILL.md) | Главная инструкция для агента: визуальная ДНК, Quark 4-layer TabBar, иконки и чеклист |
+| [`SKILL.md`](./SKILL.md) | Главная инструкция для агента: визуальная ДНК, стеклянный док + stretch-перетягивание, иконки и чеклист |
 | [`references/icons-and-assets.md`](./references/icons-and-assets.md) | Откуда брать иконки (`lucide-react`, Simple Icons, `.tgs`/Lottie), где ставить логотип и как резать стикеры |
-| [`references/effects-and-shaders.md`](./references/effects-and-shaders.md) | Анимации открытия/закрытия, Quark 4-слойный док, `linear()` spring цифр, GLSL-шейдеры и снег |
+| [`references/effects-and-shaders.md`](./references/effects-and-shaders.md) | Анимации открытия/закрытия, stretch + tint-shift таблетки, `linear()` spring цифр, GLSL-шейдеры и снег |
 | [`references/tokens-and-motion.md`](./references/tokens-and-motion.md) | Все CSS-токены (`--ui-*` и `.sv`), типографика, тени, progressive top-blur и кривые |
-| [`references/screens-and-components.md`](./references/screens-and-components.md) | Детальный разбор всех карточек внутри меню (`2×2`, wide, `.st-list`, `.rich-quote`, Bento) и Quark TabBar |
+| [`references/screens-and-components.md`](./references/screens-and-components.md) | Детальный разбор всех карточек внутри меню (`2×2`, wide, `.st-list`, `.rich-quote`, Bento) и стеклянного дока |
 | [`references/site-structure-and-api.md`](./references/site-structure-and-api.md) | Архитектура роутов, авторизация `Authorization: tma <initData>` и карта API-эндпоинтов |
-| [`resources/tokens.css`](./resources/tokens.css) | Готовые OLED-токены + 4-слойный Quark TabBar в монохроме Sherdrop |
+| [`resources/tokens.css`](./resources/tokens.css) | Оригинальные OLED-токены + стеклянный док Sherdrop со stretch-физикой и сменой оттенка при перетягивании |
 | [`resources/effects.css`](./resources/effects.css) | Liquid Glass рамки, 8-step top-blur, open/close анимации, digit-roll spring и `.rich-quote` |
-| [`examples/TmaStorefrontDemo.tsx`](./examples/TmaStorefrontDemo.tsx) | Интерактивное демо: Quark 4-слойный TabBar, open/close sheet, scroll-blur профиля и digit-roll |
+| [`examples/TmaStorefrontDemo.tsx`](./examples/TmaStorefrontDemo.tsx) | Интерактивное демо: стеклянный док с перетягиванием пальцем и сменой оттенка, open/close sheet, scroll-blur профиля |
 
 ---
 
@@ -84,15 +84,12 @@ git clone https://github.com/P0leno/sherdrop-tma-design.git .agents/skills/sherd
 | Подтверждено / возраст | `--ui-confirm` | `#4FB772` |
 | Внешний вход Telegram | `.st-tg` | `#119AF5` |
 
-### Таб-бар: 4-слойная система Quark в монохроме Sherdrop
+### Таб-бар: оригинальное стекло `sher.wtf` + перетягивание и смена оттенка
 
-Архитектура слоёв взята из `P0leno/quark` (`TabBar.jsx`/`TabBar.css`), а цвета и форма полностью сохраняют стиль `sher.wtf`:
+Вид таб-бара сохранён точь-в-точь как в `sher.wtf` (`#12121299`, `blur(12px)`, `border-top: 1px solid #ffffff0d`, подложка `#252525`), а из `quark` взята именно физика перетягивания:
 
-1. **Layer 0 (`.tma-dock-wrapper`)** — фиксированный контейнер снизу с `safe-area-inset-bottom`.
-2. **Layer 1 (`.tma-dock-fade`)** — градиентная шторка затемнения `96px` под таб-баром (`rgba(0,0,0,0.95) → transparent`).
-3. **Layer 2 (`.tma-dock-pill`)** — парящая пилюля `blur(25px) saturate(180%)` с внутренними бликами и тенью.
-4. **Layer 3 (`.tma-dock-selector`)** — скользящая стеклянная капля (`320ms cubic-bezier(0.34, 1.3, 0.64, 1)`), которая **растягивается (`.is-stretching`: `scaleX(1.08) scaleY(0.96)`, `240ms`)** при переключении вкладки.
-5. **Layer 4 (`.tma-dock-item`)** — кнопки с `active:scale(0.93)` и подпрыгиванием активной иконки (`scale(1.08) translateY(-1px)`).
+1. **Покой**: матовая капсула `--ui-card-raised` (`#252525`) внутри стеклянной пилюли (`[data-compact]` сжимается до `46px`).
+2. **При переключении или перетягивании пальцем (`.is-stretching`)**: таблетка растягивается (`scaleX(1.08) scaleY(0.95)`, `0.42s cubic-bezier(0.32, 1.25, 0.5, 1)`), а **цвет под ней плавно светлеет** (`rgba(255, 255, 255, 0.16)` с мягким верхним бликом) и возвращается в `#252525` после фиксации вкладки.
 
 ### Все ключевые «красивости» и эффекты (оба приложения)
 

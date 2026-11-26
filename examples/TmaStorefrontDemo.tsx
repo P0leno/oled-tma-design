@@ -70,21 +70,21 @@ const PRODUCTS: ProductItem[] = [
 ];
 
 const CatalogIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="11" cy="11" r="7" />
     <path d="m20 20-3.5-3.5" />
   </svg>
 );
 
 const OrdersIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="12" cy="12" r="9" />
     <path d="M12 7v5l3 2" />
   </svg>
 );
 
 const ProfileIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="6" width="18" height="13" rx="3" />
     <path d="M16 12.5h2" />
   </svg>
@@ -97,16 +97,21 @@ const TABS = [
 ];
 
 /**
- * Interactive reference storefront combining sher.wtf, strivershop.ru & Quark's 4-layer TabBar:
- * - Quark 4-layer dock: fade curtain -> glass pill -> stretching liquid selector -> lifting tab items
+ * Interactive reference storefront combining sher.wtf & strivershop.ru:
+ * - Original Sherdrop glass dock (#12121299 + blur(12px) + #252525 plate)
+ * - Stretch + subtle tint-shift under the pill on click switch OR pointer drag
  * - Scroll-activated 8-step progressive top blur (.tma-topblur)
  * - Open & close animated Product Sheet (animate-product-in / animate-product-out + backdrop fade)
  * - Profile golden aura, floating halo badge, twinkling sparks, XP bar, and spring copy-ID pill
  */
 export function TmaStorefrontDemo() {
   const [tab, setTab] = useState<0 | 1 | 2>(0);
+  const [dragProgress, setDragProgress] = useState<number | null>(null);
   const [isStretching, setIsStretching] = useState(false);
+  const dockRef = useRef<HTMLElement | null>(null);
+  const dragStartRef = useRef<{ x: number; moved: boolean } | null>(null);
   const prevTabRef = useRef(tab);
+
   const [currency, setCurrency] = useState<"RUB" | "USD">("RUB");
   const [selected, setSelected] = useState<ProductItem | null>(null);
   const [closingSheet, setClosingSheet] = useState(false);
@@ -114,7 +119,7 @@ export function TmaStorefrontDemo() {
   const [scrolled, setScrolled] = useState(false);
   const [copiedId, setCopiedId] = useState(false);
 
-  // Quark liquid selector stretch pulse (240ms) on tab change
+  // Trigger stretch + tint-shift pulse (240ms) on tab change
   useEffect(() => {
     if (prevTabRef.current !== tab) {
       setIsStretching(true);
@@ -160,6 +165,43 @@ export function TmaStorefrontDemo() {
     setTab(nextTab);
   };
 
+  // Drag / scrub pill across tabs with stretch + tint-shift under the pill
+  const handleDockPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    dragStartRef.current = { x: e.clientX, moved: false };
+  };
+
+  const handleDockPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const start = dragStartRef.current;
+    const bar = dockRef.current;
+    if (!start || !bar) return;
+    if (!start.moved && Math.abs(e.clientX - start.x) < 6) return;
+    start.moved = true;
+    if (!bar.hasPointerCapture(e.pointerId)) {
+      bar.setPointerCapture(e.pointerId);
+    }
+    const rect = bar.getBoundingClientRect();
+    const innerWidth = rect.width - 8;
+    const cellWidth = innerWidth / TABS.length;
+    const relX = e.clientX - rect.left - 4 - cellWidth / 2;
+    const clamped = Math.max(0, Math.min(TABS.length - 1, relX / cellWidth));
+    setDragProgress(clamped);
+  };
+
+  const handleDockPointerEnd = (e: React.PointerEvent<HTMLElement>) => {
+    const start = dragStartRef.current;
+    dragStartRef.current = null;
+    if (!start?.moved || dragProgress === null) {
+      setDragProgress(null);
+      return;
+    }
+    if (dockRef.current?.hasPointerCapture(e.pointerId)) {
+      dockRef.current.releasePointerCapture(e.pointerId);
+    }
+    const snapped = Math.round(dragProgress) as 0 | 1 | 2;
+    setDragProgress(null);
+    handleTabSelect(snapped);
+  };
+
   const copyId = async () => {
     try {
       await navigator.clipboard?.writeText("100042");
@@ -169,6 +211,10 @@ export function TmaStorefrontDemo() {
     setCopiedId(true);
     setTimeout(() => setCopiedId(false), 1800);
   };
+
+  const plateIndex = dragProgress ?? tab;
+  const activeVisualTab = dragProgress !== null ? Math.round(dragProgress) : tab;
+  const plateStretching = dragProgress !== null || isStretching;
 
   return (
     <div className="sv relative mx-auto min-h-[100dvh] max-w-[430px] overflow-x-clip bg-base text-[var(--ui-text)]">
@@ -443,33 +489,32 @@ export function TmaStorefrontDemo() {
         </div>
       )}
 
-      {/* Quark 4-Layer TabBar (Sherdrop OLED Monochrome Look) */}
-      <div className="tma-dock-wrapper">
-        {/* Layer 1: Bottom Fade Curtain */}
-        <div className="tma-dock-fade" aria-hidden="true" />
-
-        {/* Layer 2: Floating Glass Pill */}
-        <nav className="tma-dock-pill" aria-label="Навигация">
-          {/* Layer 3: Sliding & Stretching Liquid Selector */}
-          <div
+      {/* Original Sherdrop Glass Dock + Stretch & Pill Tint-Shift on Drag/Switch */}
+      <div className="tma-dock">
+        <nav
+          ref={dockRef}
+          className="tma-dock-bar"
+          aria-label="Навигация"
+          style={{ ["--n" as string]: TABS.length, ["--i" as string]: plateIndex }}
+          onPointerDown={handleDockPointerDown}
+          onPointerMove={handleDockPointerMove}
+          onPointerUp={handleDockPointerEnd}
+          onPointerCancel={handleDockPointerEnd}
+        >
+          <span
             aria-hidden="true"
-            className={`tma-dock-selector ${isStretching ? "is-stretching" : ""}`}
-            style={{
-              transform: `translate3d(calc(${tab * 100}% + ${tab * 6}px), 0, 0) ${
-                isStretching ? "scaleX(1.08) scaleY(0.96)" : "scale(1)"
-              }`,
-            }}
+            className={`tma-dock-plate ${plateStretching ? "is-stretching" : ""} ${
+              dragProgress !== null ? "is-dragging" : ""
+            }`}
           />
-
-          {/* Layer 4: Tab Items with Active Icon Lift */}
           {TABS.map(({ id, label, Icon }) => {
-            const isActive = tab === id;
+            const isActive = activeVisualTab === id;
             return (
               <button
                 key={id}
                 type="button"
                 onClick={() => handleTabSelect(id)}
-                className={`tma-dock-item ${isActive ? "active" : ""}`}
+                className={`tma-dock-tab ${isActive ? "active" : ""}`}
                 aria-label={label}
               >
                 <span className="tma-dock-icon">

@@ -16,13 +16,9 @@ Reproduce the **OLED-black + layered charcoal + Apple Liquid Glass + scroll-melt
 
 1. **True OLED `#000000` Canvas**: Force-override Telegram's `--tg-theme-bg-color` (`#212121`) with `#000000` (`--ui-bg: #000`, `--color-base: #000`). Step elevation strictly through dark surfaces and `4%–7%` white hairlines (`#000000` → `#121212`/`#151517` → `#141414` → `#232327` → `#252525`).
 2. **Achromatic Hierarchy + Shine White CTAs**: Text uses `#ededed`/`#f3f3f3` and `#8c8c8c`/`#9a9a9a`. Primary in-app CTAs are `#f3f3f3` pills with `#111111` ink and `[data-shine="true"]` soft-light specular wave (`3s`). Reserve `#119af5` only for the external `Войти через Telegram` login button.
-3. **Quark 4-Layer Tab Bar with Sherdrop Monochrome Look** (in [resources/tokens.css](./resources/tokens.css)):
-   - Combine `P0leno/quark`'s exact **4-layer dock stack** with Sherdrop/Striver's **monochrome obsidian palette**:
-     - Layer 0: `.tma-dock-wrapper` (`z: 100`, `pointer-events: none`, safe-area bottom padding)
-     - Layer 1: `.tma-dock-fade` (`z: 99`, `96px` tall bottom fade curtain `rgba(0,0,0,0.95) -> transparent`)
-     - Layer 2: `.tma-dock-pill` (`z: 100`, `blur(25px) saturate(180%)`, inner top/bottom bevel, `max-width: 296px`)
-     - Layer 3: `.tma-dock-selector` (`z: 1`, `320ms cubic-bezier(0.34, 1.3, 0.64, 1)` slide + **`240ms` `.is-stretching` `scaleX(1.08) scaleY(0.96)`** droplet stretch on switch!)
-     - Layer 4: `.tma-dock-item` (`z: 2`, `active:scale(0.93)` press + `scale(1.08) translateY(-1px)` icon lift + `HapticFeedback.selectionChanged()`).
+3. **Original Sherdrop Glass Dock + Stretch & Tint-Shift Physics** (in [resources/tokens.css](./resources/tokens.css)):
+   - **Preserve the exact `sher.wtf` glass look**: `.tma-dock` centered floating pill (`#12121299`, `backdrop-filter: blur(12px)`, `border-top: 1px solid #ffffff0d`, `border-radius: 999px`, `--cw: min(92px, calc((100vw - 32px) / var(--n)))`, `--ch: 60px`, `[data-compact]` shrink to `46px` without labels, `#252525` resting plate). Do **not** add Quark's fade curtain or heavy `saturate(180%)` styling.
+   - **Carry over only the stretching/drag animation + tint-shift under the pill**: when clicking or dragging across tabs (`onPointerDown/Move/Up`), `.tma-dock-plate.is-stretching` stretches (`scaleX(1.08) scaleY(0.95)`) over `0.42s cubic-bezier(0.32, 1.25, 0.5, 1)` and subtly shifts/brightens the tint under the pill (`rgba(255, 255, 255, 0.16)` + top specular edge `inset 0 1px 0 rgba(255, 255, 255, 0.2)`), smoothly settling back to `#252525` (`--ui-card-raised`) on release. Active icon lifts `scale(1.06) translateY(-1px)` + `HapticFeedback.selectionChanged()`.
 4. **Icons, Stickers & Logo Placement** (full guide in [references/icons-and-assets.md](./references/icons-and-assets.md)):
    - **UI Chrome**: `lucide-react` (`1.75–2.2` stroke) + crisp `24×24` `currentColor` icons in dock.
    - **Expressive Tiles & Empty States**: Telegram `.tgs` / Lottie JSON (`lottie_light`) for category icons, empty-state stickers, Profile action pills, and level emblems.

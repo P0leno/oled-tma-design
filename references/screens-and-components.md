@@ -1,16 +1,17 @@
-# Screens, Card Anatomy & Quark-Layered Tab Bar (`394×757`)
+# Screens, Card Anatomy & Glass Dock (`394×757`)
 
 ---
 
-## 1. Quark 4-Layer Tab Bar Architecture (Monochrome Sherdrop Look)
+## 1. Original Sherdrop Glass Dock + Stretch & Tint-Shift Motion
 
-Adopts `P0leno/quark`'s **4-layer floating dock architecture** (`TabBar.jsx` / `TabBar.css`) while keeping `sher.wtf` / `strivershop.ru`'s **OLED monochrome palette** (`resources/tokens.css`):
+Preserves **`sher.wtf`'s exact glass look** (`_bar_a4jor_12` / `_plate_a4jor_35` in `resources/tokens.css`) while adding **stretch/drag transition + subtle tint-shift under the pill**:
 
-1. **Layer 0 — `.tma-dock-wrapper` (`z-index: 100`, `pointer-events: none`)**: Fixed bottom flex container (`padding: 0 12px calc(12px + env(safe-area-inset-bottom, 0px))`).
-2. **Layer 1 — `.tma-dock-fade` (`z-index: 99`, `height: 96px`, `pointer-events: none`)**: Fixed bottom fade curtain (`linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 50%, transparent 100%)`) so scrolling cards smoothly darken underneath the floating dock.
-3. **Layer 2 — `.tma-dock-pill` (`z-index: 100`, `pointer-events: auto`)**: Centered pill (`max-width: 296px`, `height: 62px`, `padding: 4px`, `gap: 6px`, `border-radius: 999px`), `rgba(18,18,20,0.78)` + `blur(25px) saturate(180%)` + `0.5px solid rgba(255,255,255,0.12)` + inner top/bottom bevel shadows. *(Optional Striver variant: place a `56×56` detached circular Profile button to the right of `.tma-dock-pill` inside `.tma-dock-wrapper`.)*
-4. **Layer 3 — `.tma-dock-selector` (`z-index: 1`, `pointer-events: none`)**: Liquid glass sliding drop (`width: calc((100% - 8px - (var(--n) - 1) * 6px) / var(--n))`), translating via `translate3d(calc(activeIdx * 100% + activeIdx * 6px), 0, 0)` over `320ms cubic-bezier(0.34, 1.3, 0.64, 1)`. During tab switches, add `.is-stretching` for `240ms` with `scaleX(1.08) scaleY(0.96)` for fluid droplet stretch!
-5. **Layer 4 — `.tma-dock-item` (`z-index: 2`)**: Flex column (`gap: 2px`), `active:scale(0.93)` (`140ms`), active icon lifts `scale(1.08) translateY(-1px)` (`260ms cubic-bezier(0.34, 1.35, 0.64, 1)`), label `11px` semibold, triggers `Telegram.WebApp.HapticFeedback.selectionChanged()`.
+1. **Glass Pill (`.tma-dock-bar`)**: Centered floating capsule (`bottom: max(14px, env(safe-area-inset-bottom))`), `background: #12121299`, `backdrop-filter: blur(12px)`, `border-top: 1px solid #ffffff0d`, `border-radius: 999px`, `padding: 4px`. Cells `--cw: min(92px, calc((100vw - 32px) / var(--n)))`, `--ch: 60px` (`[data-compact="true"]` collapses to `46px` and hides labels). No bottom fade curtain underneath.
+2. **Active Pill Plate (`.tma-dock-plate`)**:
+   - **At rest**: `background: var(--ui-card-raised)` (`#252525`).
+   - **While sliding or dragging (`.is-stretching` / `.is-dragging`)**: stretches `scaleX(1.08) scaleY(0.95)` over `0.42s cubic-bezier(0.32, 1.25, 0.5, 1)` and **shifts the tint under the pill** to `rgba(255, 255, 255, 0.16)` with soft sheen (`inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 18px rgba(255, 255, 255, 0.08)`), easing smoothly back to `#252525` once settled.
+   - Supports pointer scrubbing (`onPointerDown` / `onPointerMove` / `onPointerUp`) to drag the pill across tabs and snap on release.
+3. **Tab Item (`.tma-dock-tab`)**: `active` icon lifts `scale(1.06) translateY(-1px)`, press squishes `scale(0.92)`, and triggers `Telegram.WebApp.HapticFeedback.selectionChanged()`. *(Striver variant detaches Profile into a circular button right of the pill.)*
 
 ---
 
