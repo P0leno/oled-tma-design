@@ -1,62 +1,53 @@
 ---
 name: sherdrop-tma-design
 description: >-
-  Design system, layout architecture, and component blueprint extracted from sher.wtf
-  (Sherdrop) and the shared Tailwind v4 dark-commerce token system of strivershop.ru.
-  Use when building, styling, or cloning OLED-black Telegram Mini Apps, digital goods
-  storefronts, mobile-first crypto/bot shops, floating-dock navigation, bottom-sheet
-  checkout flows, or dark glassmorphic service grids.
+  Complete design system, shaders, materials, animations, and component blueprints
+  extracted from sher.wtf (Sherdrop) and strivershop.ru (StriverAI Shop). Use when
+  building, styling, or cloning OLED-black Telegram Mini Apps, digital storefronts,
+  floating-dock navigation, Liquid Glass bottom sheets, WebGL gradient/orb shaders,
+  paper-textured cards, or high-contrast dark commerce UIs.
 ---
 
 # Sherdrop TMA Design System
 
-Reproduce the **OLED-black + layered charcoal + high-contrast white pill CTA** visual language of `sher.wtf` (and the shared `.sv` Tailwind v4 token palette used in `strivershop.ru`).
+Reproduce the **OLED-black + layered charcoal + Apple Liquid Glass + high-contrast white CTA** aesthetic, physical motion curves, and WebGL/canvas effects of `sher.wtf` and `strivershop.ru`.
 
-## Core Visual DNA
+## Core Visual & Material DNA
 
-1. **True OLED `#000000` Canvas**: Always force-override Telegram's injected `--tg-theme-bg-color` (`#212121`) with `#000000` (`--ui-bg: #000`, `--color-base: #000`). Use elevated charcoal steps instead of drop shadows to define hierarchy:
-   - Base canvas: `#000000`
-   - Tile / default card: `#121212` (`--ui-card`) / `#151517` (`--color-tile`)
-   - Modal sheet: `#141414` (`--sheet-bg`) / `#09090a` (`--color-sheet`)
-   - Sheet card / grouped row: `#1f1f1f` (`--sheet-card`) / `#232327` (`--color-surface`)
-   - Raised pill / active segment: `#252525` (`--ui-card-raised`) / `#2c2c31` (`--color-surface-2`)
-2. **Achromatic Hierarchy + High-Contrast White CTAs**: Primary text is `#ededed` / `#f3f3f3`, muted hints `#8c8c8c` / `#9a9a9a`. Primary action buttons inside the app are **bright white pills** (`#f3f3f3` / `#ffffff`) with dark ink (`#111111`), never generic Telegram blue or purple. Reserve `#119af5` solely for the external `Войти через Telegram` login button.
-3. **Hairline Borders Over Heavy Shadows**: Separate dark cards using `1px` borders at `4%–7%` white opacity (`#ffffff0d` / `#ffffff12`), reserving shadows (`--shadow-card`, `--shadow-nav`) for floating surfaces and photo cards.
-4. **Compact Mobile-First Shell (`394px` reference)**:
-   - Sticky header (`56px`), `16px` horizontal page padding (`--side-padding`), `10px` grid gaps (`gap-2.5`).
-   - `100dvh` shell height (`--shell-height`) with `env(safe-area-inset-top)` and `110px + env(safe-area-inset-bottom)` body clearance so content clears the floating dock.
-5. **Tactile Motion & Micro-Details**:
-   - Floating bottom dock (`border-radius: 999px`, `backdrop-filter: blur(12px)`) with a spring-sliding active pill (`cubic-bezier(.32, 1.25, .5, 1)`, `0.42s`).
-   - Bottom modal sheets sliding in with `0.32s cubic-bezier(.22, 1, .36, 1)`, top drag handle (`36×4px`), and circular `×` dismiss button.
-   - Android performance fallback: disable `backdrop-filter` on `[data-os="android"]` nav bars and use solid `#141416`.
+1. **True OLED `#000000` Canvas**: Force-override Telegram's injected `--tg-theme-bg-color` (`#212121`) with `#000000` (`--ui-bg: #000`, `--color-base: #000`). Build depth strictly through calibrated dark steps and hairline borders (`#ffffff0d` / `#ffffff12`):
+   - Canvas: `#000000` → Tile: `#151517` (`--color-tile`) / `#121212` (`--ui-card`) → Sheet: `#141414` (`--sheet-bg`) / `#09090a` (`--color-sheet`) → Surface/Input: `#232327` (`--color-surface`) → Raised Active: `#252525` (`--ui-card-raised`) / `#2c2c31`.
+2. **Achromatic Hierarchy + White Pill CTAs**: Primary text `#ededed`/`#f3f3f3`, hints `#8c8c8c`/`#9a9a9a`. Inside the app, primary CTAs are **pure light pills** (`#f3f3f3` bg, `#111111` ink) — never generic Telegram blue or purple. Reserve `#119af5` only for the external `Войти через Telegram` login button.
+3. **Liquid Glass, Specular Borders & Progressive Top Blur** (see [resources/effects.css](./resources/effects.css)):
+   - Translucent pills/sheets use a `1px` `mask-composite: exclude` specular border (`linear-gradient(8deg, #fff0 0%, #ffffffe6 35% 65%, #fff0 100%)` + `mix-blend-mode: overlay`) and `@supports (-apple-visual-effect: -apple-system-glass-material)`.
+   - Sticky headers fade smoothly into content via an **8-step progressive `backdrop-filter` mask** (`0.195px` doubling to `25px`) rather than a hard header bar line.
+   - Disable `backdrop-filter` on `[data-os="android"]` nav bars (`#141416` solid) to prevent frame drops.
+4. **Signature Motion & Tactile Physics** (never flat CSS `ease` defaults):
+   - **Floating dock plate**: `0.42s cubic-bezier(0.32, 1.25, 0.5, 1)` spring overshoot.
+   - **Full-height product sheet**: `0.42s cubic-bezier(0.32, 0.72, 0, 1)` iOS sheet glide.
+   - **Popover/Topup modal**: `0.32s cubic-bezier(0.22, 1, 0.36, 1)` combining `translateY` + `scale(0.5 -> 1)` + `blur(2px -> 0)`.
+   - **Route View Transition**: `0.2s cubic-bezier(0.26, 0.08, 0.25, 1)` blur-scale crossfade (`blur(2px)` + `scale(0.99 -> 1 -> 1.02)`).
+   - **Tile press**: `active:scale-[0.97]` clipped via `[clip-path:inset(0_round_22px)]`.
+   - **CTA Shine**: `[data-shine="true"]` soft-light specular sweep (`3s`) across featured action pills.
+5. **Atmospheric & WebGL Effects** (see [references/effects-and-shaders.md](./references/effects-and-shaders.md)):
+   - **Login Ambient Wave**: Bottom `30vh` WebGL `GrainGradient` (`["#bcd9ea", "#6ea8cc", "#2a3f4d"]`, `softness: 0.7`, `noise: 0.5`, `opacity: 0.26`, vertical alpha mask).
+   - **Paper Texture Photos**: Offscreen WebGL2 `PaperTexture` shader pass (`u_folds: 0.5`, `u_wrinkles: 1`, `u_drops: 0.4`, `u_edgeFeather: 0.45`) on 16:9 product banners.
+   - **Voice Orb**: 5-octave FBM watercolor cloud GLSL shader inside a circular canvas (`top: 0.58`, `bottom: 0.81`, `cloud: 0.93`).
+   - **Profile Badge Halo**: Radial `--glow` pulse (`3.6s`) + floating bob (`4.2s`, `±3deg`) + `3px` twinkling star sparks (`3s`).
+   - **Seasonal Snow & Confetti**: Depth-layered snow canvas (`z = random()**1.15`, `size = 1.8 + z*z*12`), 3D SVG snowcaps (`#06101e` shadow), and radial confetti burst on brand mark tap.
 
 ## Implementation Workflow
 
-1. **Apply Base Tokens**: Start from [resources/tokens.css](./resources/tokens.css) and override Telegram WebApp theme CSS variables in `:root` so host theme colors never bleed into the OLED palette.
-2. **Build the App Shell**:
-   - Sticky `.app-head` (`56px`) with compact brand mark + lowercase bold `h1` (`clamp(22px, 7vw, 28px)`, `letter-spacing: -0.02em`) + right-aligned segmented currency/mode pill (`$ | ₽`) — or full-bleed wallpaper hero card at top (Striver Shop variant).
-   - Floating bottom dock (`position: fixed`, `bottom: max(14px, env(safe-area-inset-bottom))`): either a unified 3-tab pill (`284px` wide) with sliding active plate, or a 3-tab pill (`Товары | Покупки | О шопе`) paired with a detached circular `Профиль` button on the right (and optional `56×56` floating Voice/AI orb above it).
-3. **Compose Screen Archetypes** (see [references/screens-and-components.md](./references/screens-and-components.md)):
-   - **Home**: `196px` `rounded-[28px]` wallpaper hero balance card (`200deg` dark scrim gradient, top-right circular utility buttons, bottom-left balance + `+` pill) → `2×2` category/product grid (`rounded-[22px]`, `grid-rows-[58px_36px_auto]`, `[clip-path:inset(0_round_22px)]`, `active:scale-[0.97]`, icon top-left, optional `NEW` pill top-right, title, `от X ₽` + stock count + bottom hairline/amber stock bar) → full-width utility/category banners (`→`).
-   - **Catalog Subviews & Rich Product Sheets**: Top segmented tabs + pill search bar → either grouped rows or 2-column service tiles. Product detail sheets use a 16:9 paper-textured header image, `.rich-quote` diagonal-stripe info callouts, interactive tool/model/style selectors, and a sticky bottom bar (`- 1 +` stepper | white pill CTA | circular share button).
-   - **Profile & Topup**: Centered avatar (with optional soft radial dark-blue backdrop glow), balance pill, dual action pills (`Пополнить | Поддержка` or `Передать`), either a Loyalty XP card or a `2×2` Bento stats grid (`Покупок`, `Потрачено`, `С нами`, `ID` copy), and grouped menu/referral rows.
-   - **Empty States & Utility Views**: Centered animated/vector sticker (`96–150px`) + muted 1-line caption (or `Советуем начать с` featured grid below).
-4. **Reference Details**:
-   - Exact CSS variables, shaders, progressive top-blur, and animations: [references/tokens-and-motion.md](./references/tokens-and-motion.md)
-   - Screen-by-screen specs & measurements: [references/screens-and-components.md](./references/screens-and-components.md)
-   - Extracted routes & Telegram `initData` API patterns: [references/site-structure-and-api.md](./references/site-structure-and-api.md)
-   - Starter React + Tailwind v4 showcase component: [examples/TmaStorefrontDemo.tsx](./examples/TmaStorefrontDemo.tsx)
+1. **Import Tokens & Effects**: Load [resources/tokens.css](./resources/tokens.css) and [resources/effects.css](./resources/effects.css) into your global stylesheet so Telegram's theme variables are overridden and all glass/blur/motion primitives are available.
+2. **Build the Mobile Shell (`394×757` baseline, `100dvh`)**:
+   - Sticky header (`56px`) backed by `.tma-topblur` (8 `<i>` blur layers), left brand mark + split-word animated lowercase `<h1>` (`каталог`), right `$ | ₽` segmented toggle.
+   - Floating bottom dock (`bottom: max(14px, env(safe-area-inset-bottom))`): either a unified 3-tab pill (`284px`) with sliding spring plate, or a 3-tab pill + detached circular Profile button + floating `56×56` Voice Orb (`app-body` reserves `110px` bottom clearance).
+3. **Compose Screens & Components**:
+   - Follow [references/screens-and-components.md](./references/screens-and-components.md) for Home Hero (`196px`, `rounded-[28px]`, `200deg` scrim), `2×2` `bg-tile` grids (`grid-rows-[58px_36px_auto]`, bottom stock bar), `.rich-quote` diagonal-stripe info blocks, sticky checkout bar (`- 1 +` | white CTA | share), Profile Bento `2×2`, and interactive tool sheets (`Claude`, `AI Photo`, `Emoji Maker`).
+   - Use [examples/TmaStorefrontDemo.tsx](./examples/TmaStorefrontDemo.tsx) as a working React + Tailwind v4 starter with progressive blur, spring dock, and interactive `.rich-quote` product sheet.
+4. **Integrate Telegram `initData` Auth** (if connecting a backend): See [references/site-structure-and-api.md](./references/site-structure-and-api.md) (`Authorization: tma <initData>`).
 
 ## Anti-Patterns to Avoid
 
-- Do **not** leave `--tg-theme-bg-color` un-overridden (Telegram Desktop/Web injects `#212121` and `#8774e1`, washing out the obsidian contrast).
-- Do **not** use `100vh`; always use `100dvh` with safe-area bottom clearance (`110px`) when a floating dock is present.
-- Do **not** add gradients, multi-line descriptions, or action buttons inside `2×2` category cards—keep them strictly to icon, badge, title, `от price`, stock count, and bottom hairline.
-- Do **not** omit `@media (prefers-reduced-motion: reduce)` guards on ambient canvas/twinkle/sheet animations.
-
-## Verification Checklist
-
-- [ ] Test at `394×757` mobile viewport: home screen fits cleanly above the floating dock with crisp `16px` outer margins and `10px` grid gutters.
-- [ ] Verify contrast: `#ededed`/`#f3f3f3` text on `#000`/`#121212`/`#151517` cards, `#111111` text on `#f3f3f3`/`#ffffff` pill CTAs.
-- [ ] Verify bottom sheets (`Topup`, `Product`) dim backdrop (`#0000008c`), align `×` button top-right, and keep CTA reachable above mobile safe-area inset.
-- [ ] Check reduced-motion and Android non-blur fallback (`[data-os="android"]`).
+- Do **not** skip `--tg-theme-*` overrides (host `#212121` and `#8774e1` instantly ruin the obsidian look).
+- Do **not** build static dark Tailwind cards without `active:scale-[0.97]`, `.tma-topblur`, specular borders, or spring dock motion — those micro-details are what separate this system from generic dark mode.
+- Do **not** use `100vh` or omit `prefers-reduced-motion` / `[data-os="android"]` fallbacks.

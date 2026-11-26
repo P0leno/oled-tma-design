@@ -1,0 +1,198 @@
+/* Sherdrop (sher.wtf) + Striver Shop (strivershop.ru) Materials, Blur & Motion Primitives */
+
+/* 1. Apple Liquid Glass / Specular Border */
+.tma-glass-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--glass-tint-background, rgba(28, 28, 32, 0.55));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@supports (-apple-visual-effect: -apple-system-glass-material) {
+  .tma-glass-bg {
+    -apple-visual-effect: -apple-system-glass-material;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.tma-glass-border {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  background: linear-gradient(8deg, #fff0 0%, #ffffffe6 35% 65%, #fff0 100%);
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.tma-glass-border--muted {
+  mix-blend-mode: normal;
+  background: linear-gradient(8deg, #fff0 0%, #ffffff52 35% 65%, #fff0 100%);
+}
+
+/* 2. Progressive 8-Step Top Blur (place 8 <i> children inside .tma-topblur) */
+.tma-topblur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tma-topblur i {
+  position: absolute;
+  inset: 0;
+  --m: linear-gradient(
+    to top,
+    transparent calc(var(--s) * 12.5%),
+    #000 calc((var(--s) + 1) * 12.5%),
+    #000 calc((var(--s) + 2) * 12.5%),
+    transparent calc((var(--s) + 3) * 12.5%)
+  );
+  -webkit-mask-image: var(--m);
+  mask-image: var(--m);
+  -webkit-backdrop-filter: blur(var(--b));
+  backdrop-filter: blur(var(--b));
+  animation: 0.16s ease-out tma-topblur-in;
+}
+
+.tma-topblur i:nth-child(1) { --s: 0; --b: 0.195313px; }
+.tma-topblur i:nth-child(2) { --s: 1; --b: 0.390625px; }
+.tma-topblur i:nth-child(3) { --s: 2; --b: 0.78125px; }
+.tma-topblur i:nth-child(4) { --s: 3; --b: 1.5625px; }
+.tma-topblur i:nth-child(5) { --s: 4; --b: 3.125px; }
+.tma-topblur i:nth-child(6) { --s: 5; --b: 6.25px; }
+.tma-topblur i:nth-child(7) { --s: 6; --b: 12.5px; }
+.tma-topblur i:nth-child(8) { --s: 7; --b: 25px; }
+
+/* 3. Button Specular Shine Sweep */
+[data-shine="true"] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-shine="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 150%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  will-change: transform;
+  background: linear-gradient(90deg, #fff0 0%, #ffffffd9 20%, #fff 26%, #ffffffd9 32%, #fff0 50%);
+  animation: 3s cubic-bezier(0.4, 0, 0.6, 1) infinite tma-shine-wave;
+}
+
+/* 4. Rich Quote Blocks (Striver Shop product details) */
+.rich-quote {
+  background: #ffffff09;
+}
+
+.rich-quote-bar {
+  background: repeating-linear-gradient(-55deg, #8f8f93 0 5px, #6f6f73 5px 10px, #515155 10px 15px);
+}
+
+/* 5. Profile Floating Badge Halo & Twinkle */
+.tma-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--glow, #4fb772) 50%, transparent) 0%, transparent 68%);
+  animation: 3.6s ease-in-out infinite tma-halo-pulse;
+}
+
+.tma-halo-item {
+  filter: drop-shadow(0 4px 10px #00000073);
+  animation: 4.2s ease-in-out infinite tma-bob;
+}
+
+.tma-spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ededed;
+  box-shadow: 0 0 6px 1px #edededb3;
+  opacity: 0;
+  animation: 3s ease-in-out infinite tma-twinkle;
+}
+
+/* 6. Flow Dot & Voice Shimmer */
+.flow-dot {
+  position: absolute;
+  top: calc(50% - 2px);
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: 2.4s linear infinite tma-flow-dot;
+}
+
+.voice-thinking {
+  color: transparent;
+  background: linear-gradient(90deg, #a9a9a9 0%, #3a3a3a 50%, #a9a9a9 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: 1.8s linear infinite tma-think-shimmer;
+}
+
+/* 7. Motion Utilities & View Transitions */
+.animate-fade-up { animation: 0.28s cubic-bezier(0.22, 1, 0.36, 1) both tma-fade-up; }
+.animate-sheet-in { animation: 0.32s cubic-bezier(0.22, 1, 0.36, 1) both tma-sheet-in; }
+.animate-product-in { animation: 0.42s cubic-bezier(0.32, 0.72, 0, 1) both tma-product-in; }
+.animate-product-out { animation: 0.42s cubic-bezier(0.4, 0, 0.2, 1) both tma-product-out; }
+.animate-word-in { animation: 0.26s cubic-bezier(0.22, 1, 0.36, 1) both tma-word-in; }
+.animate-pill-shake { animation: 0.42s ease both tma-pill-shake; }
+
+::view-transition-old(root) {
+  animation: 0.2s cubic-bezier(0.26, 0.08, 0.25, 1) both tma-slide-out;
+}
+::view-transition-new(root) {
+  animation: 0.2s cubic-bezier(0.26, 0.08, 0.25, 1) both tma-slide-in;
+}
+
+@keyframes tma-topblur-in { 0% { opacity: 0; } }
+@keyframes tma-shine-wave { 0% { transform: translateX(-100%); } 50%, 100% { transform: translateX(100%); } }
+@keyframes tma-fade-up { 0% { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes tma-sheet-in { 0% { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes tma-product-in { 0% { transform: translateY(100vh); } }
+@keyframes tma-product-out { to { transform: translateY(100vh); } }
+@keyframes tma-word-in { 0% { opacity: 0; transform: translateY(6px); } }
+@keyframes tma-slide-in { 0% { opacity: 0; filter: blur(2px); transform: scale(0.99); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
+@keyframes tma-slide-out { 0% { opacity: 1; filter: blur(0); transform: scale(1); } to { opacity: 0; filter: blur(2px); transform: scale(1.02); } }
+@keyframes tma-halo-pulse { 0%, 100% { opacity: 0.7; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes tma-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-5px) rotate(3deg); } }
+@keyframes tma-twinkle { 0%, 100% { opacity: 0; transform: scale(0.4); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes tma-flow-dot { 0% { opacity: 0; left: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { opacity: 0; left: calc(100% - 5px); } }
+@keyframes tma-think-shimmer { 0% { background-position: 100% 0; } 46%, 100% { background-position: 0 0; } }
+@keyframes tma-pill-shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-7px); }
+  40%, 60% { transform: translateX(7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tma-halo, .tma-halo-item, .tma-spark, .flow-dot, [data-shine="true"]::before {
+    animation: none !important;
+  }
+  .tma-spark { opacity: 0.6; }
+}

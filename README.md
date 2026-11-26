@@ -56,12 +56,14 @@ git clone https://github.com/P0leno/sherdrop-tma-design.git .agents/skills/sherd
 
 | Файл | Назначение |
 |---|---|
-| [`SKILL.md`](./SKILL.md) | Главная инструкция для агента: визуальная ДНК, порядок сборки экранов, антипаттерны и чеклист |
-| [`references/tokens-and-motion.md`](./references/tokens-and-motion.md) | Все CSS-токены (`--ui-*` и `.sv`), типографика, тени, progressive top-blur и кривые анимаций |
+| [`SKILL.md`](./SKILL.md) | Главная инструкция для агента: визуальная ДНК, материалы, кривые движения и чеклист |
+| [`references/effects-and-shaders.md`](./references/effects-and-shaders.md) | GLSL-шейдеры (`GrainGradient`, `PaperTexture`, FBM Voice Orb), снег, конфетти и Liquid Glass |
+| [`references/tokens-and-motion.md`](./references/tokens-and-motion.md) | Все CSS-токены (`--ui-*` и `.sv`), типографика, тени, progressive top-blur и анимации |
 | [`references/screens-and-components.md`](./references/screens-and-components.md) | Спецификации 15+ экранов и компонентов: Hero, 2×2 плитки, плавающий док, Profile Bento, Topup, Claude API, AI Photo, Emoji Maker |
 | [`references/site-structure-and-api.md`](./references/site-structure-and-api.md) | Архитектура роутов, авторизация `Authorization: tma <initData>` и карта API-эндпоинтов |
 | [`resources/tokens.css`](./resources/tokens.css) | Готовый CSS-файл с переменными, Android-фоллбэком без `backdrop-filter` и стилями дока |
-| [`examples/TmaStorefrontDemo.tsx`](./examples/TmaStorefrontDemo.tsx) | Минимальный рабочий React + Tailwind компонент с Hero-карточкой, `2×2` сеткой и доком |
+| [`resources/effects.css`](./resources/effects.css) | Готовые CSS-примитивы: Liquid Glass рамки, 8-ступенчатый top-blur, `[data-shine]`, `.rich-quote` и View Transitions |
+| [`examples/TmaStorefrontDemo.tsx`](./examples/TmaStorefrontDemo.tsx) | Интерактивный React + Tailwind компонент с 8-step blur, пружинным доком, `.rich-quote` sheet и блеском CTA |
 
 ---
 
