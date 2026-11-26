@@ -1,10 +1,10 @@
-# Effects, Shaders, Open/Close Transitions & TabBar Physics
+# Effects, Shaders, Profile Scroll Animations & Open/Close Physics
 
-Exact visual & motion specifications extracted from `sher.wtf`, `strivershop.ru`, and `P0leno/quark`'s 4-layer TabBar.
+Complete visual effects, WebGL shaders, scroll-activated blur, and open/close transitions for OLED Telegram Mini Apps (`commerce` default + `minimal` variation).
 
 ---
 
-## 1. Complete Open / Close & State Transition Matrix
+## 1. Open / Close & State Transition Matrix
 
 | Element | Open / Enter | Close / Exit | Notes & Physics |
 |---|---|---|---|
@@ -12,38 +12,39 @@ Exact visual & motion specifications extracted from `sher.wtf`, `strivershop.ru`
 | **Compact Sheet (`animate-sheet-*`)** | `0.32s cubic-bezier(0.22, 1, 0.36, 1)` (`opacity: 0; translateY(100%) -> 0`) | `0.32s cubic-bezier(0.4, 0, 0.2, 1)` | Paired with `#0000008c` + `blur(6px)` backdrop (`0.2s` in, `0.32s` out) |
 | **Center Dialog (`st-modal-card`)** | `0.22s cubic-bezier(0.22, 1, 0.36, 1)` (`translateY(8px) scale(0.96) -> 1`) | `0.18s ease-out` fade | Width `min(340px, 100%)`, `border-radius: 24px` |
 | **Route View Transition** | `0.2s cubic-bezier(0.26, 0.08, 0.25, 1)` (`opacity: 0; blur(2px); scale(0.99) -> 1`) | `0.2s` (`opacity: 0; blur(2px); scale(1.02)`) | Native CSS `::view-transition-old/new(root)` |
-| **Sherdrop Glass Dock + Stretch** | `0.42s cubic-bezier(0.32, 1.25, 0.5, 1)` + `.is-stretching` (`scaleX(1.08) scaleY(0.95)`, `240ms`) | Resting tint `#252525` shifts to `rgba(255,255,255,0.16)` under the pill while sliding/dragging | Keeps `sher.wtf`'s `#12121299` + `blur(12px)` glass look; adds stretch & drag scrubbing |
-| **Numeric Digit Roll (`TopupSheet`)** | `0.28s` CSS `linear()` spring (`translateY(10px) scale(0.5) blur(2px) -> 0`) | `0.22s cubic-bezier(0.4, 0, 0.2, 1)` (`translateY(-10px) scale(0.5) blur(2px)`) | Fires on currency switch (`$` ↔ `₽`) and preset chip tap |
-| **Scroll Top-Blur (`lh()`)** | `opacity 0 -> 1` (`0.18s ease-out`) when `scrollY > 2` | `opacity 1 -> 0` at `scrollY <= 2` | 8 overlapping `12.5%` masked `backdrop-filter` slices (`0.195px` → `25px`) |
+| **`commerce` `3+1` Dock Pill** | `420ms cubic-bezier(0.22, 1, 0.36, 1)` slide + pointer scrub (`0ms` while dragging) | `scale(0.92)` (`150ms`) on active press | Compact scroll mode scales dock row to `0.84` (`380ms`) |
+| **`minimal` Unified Dock Plate** | `0.42s cubic-bezier(0.32, 1.25, 0.5, 1)` spring slide | `scale(0.92)` on active icon press | `[data-compact]` shrinks height `60px -> 46px` & hides labels |
+| **Numeric Digit Roll** | `0.28s` CSS `linear()` spring (`translateY(10px) scale(0.5) blur(2px) -> 0`) | `0.22s cubic-bezier(0.4, 0, 0.2, 1)` (`translateY(-10px) scale(0.5) blur(2px)`) | Fires on currency/amount changes |
+| **Scroll Top-Blur** | `opacity 0 -> 1` (`0.18s ease-out`) when `scrollY > 2` | `opacity 1 -> 0` at `scrollY <= 2` | 8 overlapping `12.5%` masked `backdrop-filter` slices (`0.195px` → `25px`) |
 | **Split-Word Title (`<h1>`)** | `0.4s cubic-bezier(0.23, 1, 0.32, 1)` (`opacity: 0; translateY(6px) -> 0`) | Replaced on route change (`key={route}`) | Per-token stagger (`calc(var(--delay) + var(--index) * var(--stagger))`) |
 | **Voice Assistant Overlay** | `0.2s` fade-in + orb render | `0.36s cubic-bezier(0.55, 0, 1, 0.45)` fade-out + orb `scale(.55)` + controls `translateY(16px)` | Clean staged teardown |
 | **Copy-ID Pill Morph** | `0.4s cubic-bezier(0.34, 1.56, 0.64, 1)` (`scale(.3) rotate(-30deg) -> none`) | Reverts after `1800ms` | Pill turns `--ui-confirm` (`#4fb772` / `#4fb7722e`) |
 
 ---
 
-## 2. Profile Hero Backdrops & Halo Micro-Animations (Both Apps)
+## 2. Profile Hero Backdrops & Halo Micro-Animations
 
-### A. `sher.wtf` Profile
+### A. `commerce` Profile *(Default)*
+- **Blurred User Avatar Backdrop**: `photo_url` / `avatar_url` stretched `scale-125 object-cover blur-[44px] opacity-70` (`bottom: -80px`), faded via `from-transparent via-base/40 to-base`.
+- **Concentric Gift Pattern Rings**: 4 rings centered at `calc(var(--safe-top) + 62px)` (`r: 84/128/172/216`, `n: 8/12/16/20`, `alpha: 0.20 -> 0.08`, half-step angular offset) using `mask-image` + dynamic `setHeaderColor()`.
+- **Orbiting Collectible Items**: Staggered `70ms * index` fade-in icons with per-item radial glows.
+
+### B. `minimal` Profile
 - **Golden Radial Aura**: `width: 150%; height: 420px; top: -80px`, `radial-gradient(closest-side, #efb14633, #efb1460f 55%, #0000 100%)`.
-- **Flanking Floating Gift Badges**: `top: 34px; left: calc(50% + 64px)` and `top: 70px; right: calc(50% + 70px)` (`active:scale(.92)`):
+- **Flanking Floating Badges**: `top: 34px; left: calc(50% + 64px)` and `top: 70px; right: calc(50% + 70px)` (`active:scale(.92)`):
   - `.tma-halo`: `3.6s ease-in-out infinite` pulse (`scale 0.94 ↔ 1.06`)
   - `.tma-halo-item`: `4.2s ease-in-out infinite` bob (`translateY(-5px) rotate(±3deg)`)
   - `.tma-spark`: `3px` glowing dots twinkling (`3s ease-in-out infinite`, `scale 0.4 ↔ 1`)
 - **Frosted Balance Pill**: `backdrop-filter: blur(12px); background: #ffffff1a; border-radius: 999px`.
 - **XP Bar**: `8px` track, `linear-gradient(90deg, #d9d9d9, #fff)` fill, `transition: width .8s cubic-bezier(.22, 1, .36, 1)`.
 
-### B. `strivershop.ru` Profile (`Ww`, `Uw`, `Hw`, `Iw`)
-- **Blurred User Avatar Backdrop**: `photo_url` / `avatar_url` stretched `scale-125 object-cover blur-[44px] opacity-70` (`bottom: -80px`), faded via `from-transparent via-base/40 to-base`.
-- **Concentric Gift Pattern Rings**: 4 rings centered at `calc(var(--safe-top) + 62px)` (`r: 84/128/172/216`, `n: 8/12/16/20`, `alpha: 0.20 -> 0.08`, half-step angular offset) using `mask-image` + dynamic `setHeaderColor()`.
-- **Orbiting Collectible Gifts**: Staggered `70ms * index` fade-in icons with per-item radial glows.
-
 ---
 
 ## 3. WebGL Shaders & Festive Physics
 
-- **Login `GrainGradient` (`sher.wtf`)**: Fixed `30vh` bottom canvas (`opacity: 0.26`, vertical alpha mask), `colors: ["#bcd9ea", "#6ea8cc", "#2a3f4d"]`, `softness: 0.7`, `intensity: 0.15`, `noise: 0.5`, `shape: "wave"`, `speed: 0.6`.
-- **`PaperTexture` (`strivershop.ru`)**: Offscreen WebGL2 canvas (`webp` `0.94`), `u_distortion: 0.75`, `u_angle: 300`, `u_roughness: 0.4`, `u_fiber: 0.4`, `u_folds: 0.5`, `u_wrinkles: 1`, `u_wrinkleSize: 0.65`, `u_drops: 0.4`, `u_edgeFeather: 0.45`.
-- **Voice Orb FBM GLSL (`strivershop.ru`)**:
+- **Login `GrainGradient` (`minimal`)**: Fixed `30vh` bottom canvas (`opacity: 0.26`, vertical alpha mask), `colors: ["#bcd9ea", "#6ea8cc", "#2a3f4d"]`, `softness: 0.7`, `intensity: 0.15`, `noise: 0.5`, `shape: "wave"`, `speed: 0.6`.
+- **`PaperTexture` (`commerce`)**: Offscreen WebGL2 canvas (`webp` `0.94`), `u_distortion: 0.75`, `u_angle: 300`, `u_roughness: 0.4`, `u_fiber: 0.4`, `u_folds: 0.5`, `u_wrinkles: 1`, `u_wrinkleSize: 0.65`, `u_drops: 0.4`, `u_edgeFeather: 0.45`.
+- **Voice Orb FBM GLSL**:
 ```glsl
 float wave = 0.2 * sin(uv.x * 1.7 + t * 0.33) + 0.07 * sin(uv.x * 3.9 - t * 0.52);
 vec2 q = vec2(fbm(uv * 1.5 + vec2(t * 0.07, 0.0)), fbm(uv * 1.5 + vec2(5.2, 1.3) - vec2(0.0, t * 0.05)));

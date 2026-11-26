@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 
-type Variant = "striver" | "sherdrop";
+type Variant = "commerce" | "minimal";
 
 type ProductItem = {
   id: string;
@@ -102,28 +102,28 @@ const ProfileIcon = () => (
   </svg>
 );
 
-const STRIVER_TABS = [
+const COMMERCE_TABS = [
   { id: 0 as const, label: "Товары", Icon: ShopIcon },
   { id: 1 as const, label: "Покупки", Icon: PurchasesIcon },
   { id: 2 as const, label: "О шопе", Icon: AboutIcon },
 ];
 
-const SHERDROP_TABS = [
+const MINIMAL_TABS = [
   { id: 0 as const, label: "каталог", Icon: ShopIcon },
   { id: 1 as const, label: "покупки", Icon: PurchasesIcon },
   { id: 3 as const, label: "профиль", Icon: ProfileIcon },
 ];
 
 /**
- * Interactive reference storefront defaulting to StriverAI Shop (strivershop.ru)
- * with live variant switcher (Striver <-> Sherdrop):
- * - Striver (default): 3+1 frosted dock (drag-scrub + stretch + pill tint-shift) + detached Profile button + Voice Orb
- * - Sherdrop (variant): unified 3-tab glass pill + sticky header + 8-step scroll blur + Loyalty XP card
+ * Interactive reference storefront defaulting to Shop (commerceshop.ru)
+ * with live variant switcher (Commerce <-> Minimal):
+ * - Commerce (default): 3+1 frosted dock (drag-scrub + stretch + pill tint-shift) + detached Profile button + Voice Orb
+ * - Minimal (variant): unified 3-tab glass pill + sticky header + 8-step scroll blur + Loyalty XP card
  * - Open & close animated .rich-quote Product Sheet + [data-shine="true"] CTA
  */
 export function TmaStorefrontDemo() {
-  const [variant, setVariant] = useState<Variant>("striver");
-  // tab: 0=Shop, 1=Purchases, 2=About (Striver), 3=Profile
+  const [variant, setVariant] = useState<Variant>("commerce");
+  // tab: 0=Shop, 1=Purchases, 2=About (Commerce), 3=Profile
   const [tab, setTab] = useState<0 | 1 | 2 | 3>(0);
   const [dragProgress, setDragProgress] = useState<number | null>(null);
   const [isStretching, setIsStretching] = useState(false);
@@ -137,7 +137,7 @@ export function TmaStorefrontDemo() {
   const [scrolled, setScrolled] = useState(false);
   const [copiedId, setCopiedId] = useState(false);
 
-  const activePillTabs = variant === "striver" ? STRIVER_TABS : SHERDROP_TABS;
+  const activePillTabs = variant === "commerce" ? COMMERCE_TABS : MINIMAL_TABS;
   const pillIndex = activePillTabs.findIndex((t) => t.id === tab);
 
   useEffect(() => {
@@ -235,9 +235,9 @@ export function TmaStorefrontDemo() {
         <i /><i /><i /><i /><i /><i /><i /><i />
       </div>
 
-      {/* Variation Switcher Bar (for previewing Striver default vs Sherdrop variant) */}
+      {/* Variation Switcher Bar (for previewing Commerce default vs Minimal variant) */}
       <div className="sticky top-0 z-20 flex items-center justify-between px-4 pt-2 pb-1">
-        {variant === "sherdrop" ? (
+        {variant === "minimal" ? (
           <div className="flex items-center gap-2.5">
             <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-white/[0.08] text-sm">✦</span>
             <h1 className="animate-word-in text-[24px] font-bold tracking-[-0.02em]">
@@ -245,16 +245,16 @@ export function TmaStorefrontDemo() {
             </h1>
           </div>
         ) : (
-          <span className="text-xs font-medium text-[var(--color-ink-dim)]">StriverAI Shop · Base</span>
+          <span className="text-xs font-medium text-[var(--color-ink-dim)]">Commerce · Base</span>
         )}
         <div className="flex items-center rounded-full bg-white/[0.08] p-0.5 text-[11px] font-semibold">
-          {(["striver", "sherdrop"] as const).map((v) => (
+          {(["commerce", "minimal"] as const).map((v) => (
             <button
               key={v}
               type="button"
               onClick={() => {
                 setVariant(v);
-                if (v === "sherdrop" && tab === 2) setTab(3);
+                if (v === "minimal" && tab === 2) setTab(3);
               }}
               className={`rounded-full px-2.5 py-1 transition-colors ${
                 variant === v ? "bg-[var(--ui-card-raised)] text-white" : "text-[var(--ui-hint)]"
@@ -277,7 +277,7 @@ export function TmaStorefrontDemo() {
               <div className="relative flex h-full flex-col justify-between">
                 <div className="flex items-start justify-between">
                   <span className="text-[17px] font-bold tracking-[-0.02em] text-white">
-                    {variant === "striver" ? "StriverAI Shop" : ""}
+                    {variant === "commerce" ? "Shop" : ""}
                   </span>
                   <div className="flex items-center gap-2">
                     <button type="button" aria-label="Обои" className="tma-hero-glass-btn text-xs">🖼</button>
@@ -357,7 +357,7 @@ export function TmaStorefrontDemo() {
         {tab === 2 && (
           <section className="animate-fade-up flex flex-col items-center pt-6 text-center">
             <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[var(--color-surface)] text-2xl">✦</div>
-            <h2 className="mt-3 text-2xl font-bold">StriverAI Shop</h2>
+            <h2 className="mt-3 text-2xl font-bold">Shop</h2>
             <p className="text-sm text-[var(--color-ink-dim)]">магазин цифровых товаров</p>
             <div className="mt-5 grid w-full max-w-xs grid-cols-4 gap-3 text-xs text-[var(--color-ink-dim)]">
               {["Канал", "YouTube", "На чай", "Саппорт"].map((item) => (
@@ -373,7 +373,7 @@ export function TmaStorefrontDemo() {
         {tab === 3 && (
           <section className="animate-fade-up relative flex flex-col gap-2.5 pb-6">
             <div className="relative flex flex-col items-center pt-5 pb-3 text-center">
-              {variant === "striver" ? (
+              {variant === "commerce" ? (
                 <div className="tma-avatar-backdrop" aria-hidden="true">
                   <div className="h-full w-full scale-125 bg-[radial-gradient(circle_at_50%_20%,rgba(77,166,255,0.45),rgba(17,24,39,0.25)_55%,transparent_80%)] blur-[44px]" />
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--color-base)]/40 to-[var(--color-base)]" />
@@ -399,7 +399,7 @@ export function TmaStorefrontDemo() {
                 Пополнить
               </button>
               <button type="button" className="h-14 rounded-[22px] bg-[var(--color-tile)] text-[15px] font-semibold ring-1 ring-white/[0.05] active:scale-[0.97]">
-                {variant === "striver" ? "Передать" : "Поддержка"}
+                {variant === "commerce" ? "Передать" : "Поддержка"}
               </button>
             </div>
 
@@ -501,15 +501,15 @@ export function TmaStorefrontDemo() {
         </div>
       )}
 
-      {/* Dock Variation Renderer: Striver 3+1 (Default) vs Sherdrop Unified */}
-      {variant === "striver" ? (
-        <nav className="striver-dock-wrap" aria-label="Навигация">
-          <div className="striver-dock-row" data-compact={scrolled ? "true" : undefined}>
-            <div className="striver-dock-pill">
-              <div className="striver-dock-glass" aria-hidden="true" />
+      {/* Dock Variation Renderer: Commerce 3+1 (Default) vs Minimal Unified */}
+      {variant === "commerce" ? (
+        <nav className="tma-dock-3p1-wrap" aria-label="Навигация">
+          <div className="tma-dock-3p1-row" data-compact={scrolled ? "true" : undefined}>
+            <div className="tma-dock-3p1-pill">
+              <div className="tma-dock-3p1-glass" aria-hidden="true" />
               <div
                 ref={dockRef}
-                className="striver-dock-grid"
+                className="tma-dock-3p1-grid"
                 onPointerDown={handleDockPointerDown}
                 onPointerMove={handleDockPointerMove}
                 onPointerUp={handleDockPointerEnd}
@@ -517,15 +517,15 @@ export function TmaStorefrontDemo() {
               >
                 <div
                   aria-hidden="true"
-                  className={`striver-dock-selector ${pillVisible ? "opacity-100" : "opacity-0"} ${
+                  className={`tma-dock-3p1-selector ${pillVisible ? "opacity-100" : "opacity-0"} ${
                     pillStretching ? "is-stretching" : ""
                   } ${dragProgress !== null ? "is-dragging" : ""}`}
                   style={{ transform: `translate3d(${currentSlideIdx * 100}%, 0, 0)` }}
                 >
-                  <div className="striver-dock-selector-inner" />
+                  <div className="tma-dock-3p1-selector-inner" />
                 </div>
 
-                {STRIVER_TABS.map(({ id, label, Icon }) => {
+                {COMMERCE_TABS.map(({ id, label, Icon }) => {
                   const isActive = tab === id;
                   return (
                     <button
@@ -533,7 +533,7 @@ export function TmaStorefrontDemo() {
                       type="button"
                       aria-label={label}
                       onClick={() => handleSelectTab(id)}
-                      className={`striver-dock-btn ${isActive ? "active" : ""}`}
+                      className={`tma-dock-3p1-btn ${isActive ? "active" : ""}`}
                     >
                       <Icon />
                     </button>
@@ -547,9 +547,9 @@ export function TmaStorefrontDemo() {
               type="button"
               aria-label="Профиль"
               onClick={() => handleSelectTab(3)}
-              className={`striver-dock-profile ${tab === 3 ? "active" : ""}`}
+              className={`tma-dock-3p1-profile ${tab === 3 ? "active" : ""}`}
             >
-              <span className="striver-dock-glass" aria-hidden="true" />
+              <span className="tma-dock-3p1-glass" aria-hidden="true" />
               <span className="relative z-10"><ProfileIcon /></span>
             </button>
           </div>
@@ -560,7 +560,7 @@ export function TmaStorefrontDemo() {
             ref={dockRef}
             className="tma-dock-bar"
             aria-label="Навигация"
-            style={{ ["--n" as string]: SHERDROP_TABS.length, ["--i" as string]: currentSlideIdx }}
+            style={{ ["--n" as string]: MINIMAL_TABS.length, ["--i" as string]: currentSlideIdx }}
             onPointerDown={handleDockPointerDown}
             onPointerMove={handleDockPointerMove}
             onPointerUp={handleDockPointerEnd}
@@ -572,7 +572,7 @@ export function TmaStorefrontDemo() {
                 dragProgress !== null ? "is-dragging" : ""
               }`}
             />
-            {SHERDROP_TABS.map(({ id, label, Icon }) => (
+            {MINIMAL_TABS.map(({ id, label, Icon }) => (
               <button
                 key={id}
                 type="button"

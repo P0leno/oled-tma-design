@@ -93,7 +93,7 @@
   <!-- Right Spec Panel -->
   <g transform="translate(296, 32)">
     <rect width="592" height="68" rx="16" fill="url(#accentGlow)" stroke="#ffffff" stroke-opacity="0.08"/>
-    <text x="20" y="30" fill="#f3f3f3" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.02em">sherdrop-tma-design</text>
+    <text x="20" y="30" fill="#f3f3f3" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.02em">oled-tma-design</text>
     <text x="20" y="50" fill="#9a9a9a" font-family="-apple-system, sans-serif" font-size="12">OLED Black (#000) · Layered Charcoal · White Pill CTAs · Telegram Mini App UI</text>
 
     <!-- Surface Palette Swatches -->

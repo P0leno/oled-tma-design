@@ -1,4 +1,4 @@
-/* StriverAI Shop (strivershop.ru) Primary + Sherdrop (sher.wtf) OLED Tokens & Docks */
+/* OLED Dark-Commerce Tokens & Floating Dock Variations (commerce + minimal) */
 
 :root {
   color-scheme: dark;
@@ -14,7 +14,7 @@
   --rounded-stack: "Google Sans", "SF Pro Rounded", ui-rounded, -apple-system, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Storefront (.sv) Primary Tailwind v4 Tokens (StriverAI Shop + Sherdrop subviews) */
+  /* Storefront (.sv) Primary Tailwind v4 Tokens */
   --color-base: #000000;
   --color-nav: #18181bd1;
   --color-nav-pill: #ffffff12;
@@ -44,7 +44,7 @@
   --color-danger: #ff4d4f;
   --color-warning: #f5a623;
 
-  /* Shell Tokens (Sherdrop) */
+  /* Shell Tokens */
   --ui-bg: #000000;
   --ui-card: #121212;
   --ui-card-raised: #252525;
@@ -72,7 +72,7 @@
   --tg-theme-section-header-text-color: var(--ui-hint) !important;
   --tg-theme-accent-text-color: var(--ui-text) !important;
 
-  /* Elevation */
+  /* Elevation & Spotlights */
   --spot-bg: radial-gradient(closest-side, #ffffff1c, #ffffff08 60%, transparent);
   --hero-shine: radial-gradient(110% 90% at 100% 0%, #ffffff13, transparent 62%);
   --about-avatar: linear-gradient(180deg, #1c1c1c 0%, #4a4a4a 100%);
@@ -89,9 +89,9 @@
 }
 
 /* ============================================================================
-   VARIATION A (PRIMARY): StriverAI Shop 3+1 Glass Dock + Stretch & Tint-Shift
+   VARIATION A (PRIMARY): Commerce 3+1 Glass Dock + Detached Profile
    ============================================================================ */
-.striver-dock-wrap {
+.tma-dock-3p1-wrap {
   position: fixed;
   inset-inline: 0;
   bottom: 0;
@@ -102,7 +102,7 @@
   pointer-events: none;
 }
 
-.striver-dock-row {
+.tma-dock-3p1-row {
   pointer-events: auto;
   position: relative;
   display: flex;
@@ -114,11 +114,11 @@
   transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.striver-dock-row[data-compact="true"] {
+.tma-dock-3p1-row[data-compact="true"] {
   transform: scale(0.84);
 }
 
-.striver-dock-pill {
+.tma-dock-3p1-pill {
   position: relative;
   flex: 1;
   min-width: 0;
@@ -127,18 +127,18 @@
   box-shadow: var(--shadow-nav);
 }
 
-.striver-dock-glass {
+.tma-dock-3p1-glass {
   position: absolute;
   inset: 0;
   border-radius: 999px;
   background: var(--color-nav);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.035);
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
   pointer-events: none;
 }
 
-.striver-dock-grid {
+.tma-dock-3p1-grid {
   --n: 3;
   position: relative;
   display: grid;
@@ -147,7 +147,7 @@
   user-select: none;
 }
 
-.striver-dock-selector {
+.tma-dock-3p1-selector {
   position: absolute;
   inset-block: 0;
   left: 0;
@@ -157,29 +157,23 @@
   will-change: transform;
 }
 
-.striver-dock-selector.is-dragging {
+.tma-dock-3p1-selector.is-dragging {
   transition-duration: 0ms;
 }
 
-.striver-dock-selector-inner {
+.tma-dock-3p1-selector-inner {
   position: absolute;
   inset: 0;
   border-radius: 999px;
   background: var(--color-nav-pill);
-  transition:
-    transform 240ms cubic-bezier(0.32, 1.25, 0.5, 1),
-    background-color 220ms ease,
-    box-shadow 220ms ease;
+  transition: transform 150ms ease;
 }
 
-/* Stretch + subtle brightening tint under the pill during drag/switch */
-.striver-dock-selector.is-stretching .striver-dock-selector-inner {
-  transform: scaleX(1.08) scaleY(0.94);
-  background: rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+.tma-dock-3p1-selector.is-pressed .tma-dock-3p1-selector-inner {
+  transform: scale(0.92);
 }
 
-.striver-dock-btn {
+.tma-dock-3p1-btn {
   position: relative;
   z-index: 10;
   display: flex;
@@ -194,15 +188,15 @@
   transition: transform 150ms ease, color 180ms ease;
 }
 
-.striver-dock-btn:active {
+.tma-dock-3p1-btn:active {
   transform: scale(0.92);
 }
 
-.striver-dock-btn.active {
+.tma-dock-3p1-btn.active {
   color: var(--color-tab-active);
 }
 
-.striver-dock-profile {
+.tma-dock-3p1-profile {
   position: relative;
   display: flex;
   align-items: center;
@@ -218,16 +212,16 @@
   transition: transform 160ms ease, color 180ms ease;
 }
 
-.striver-dock-profile:active {
+.tma-dock-3p1-profile:active {
   transform: scale(0.92);
 }
 
-.striver-dock-profile.active {
+.tma-dock-3p1-profile.active {
   color: var(--color-tab-active);
 }
 
 /* ============================================================================
-   VARIATION B: Sherdrop Unified Labeled Glass Pill + Stretch & Tint-Shift
+   VARIATION B: Minimal Unified Labeled Glass Pill
    ============================================================================ */
 .tma-dock {
   position: fixed;
@@ -256,7 +250,6 @@
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   overflow: hidden;
-  touch-action: none;
   transition: grid-template-columns 0.42s cubic-bezier(0.32, 1.25, 0.5, 1);
 }
 
@@ -274,29 +267,12 @@
   height: var(--ch);
   border-radius: 999px;
   background: var(--ui-card-raised);
-  transform-origin: center center;
-  transform: translate3d(calc(var(--i, 0) * var(--cw)), 0, 0) scale(1);
+  transform: translateX(calc(var(--i, 0) * var(--cw)));
   pointer-events: none;
   transition:
     transform 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
     width 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
-    height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
-    background-color 0.24s ease,
-    box-shadow 0.24s ease;
-}
-
-.tma-dock-plate.is-stretching {
-  background: rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 18px rgba(255, 255, 255, 0.08);
-  transform: translate3d(calc(var(--i, 0) * var(--cw)), 0, 0) scaleX(1.08) scaleY(0.95);
-}
-
-.tma-dock-plate.is-dragging {
-  transition:
-    width 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
-    height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
-    background-color 0.16s ease,
-    box-shadow 0.16s ease;
+    height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1);
 }
 
 .tma-dock-tab {
@@ -329,11 +305,10 @@
   place-items: center;
   width: var(--icon);
   height: var(--icon);
-  transition: transform 0.22s cubic-bezier(0.34, 1.35, 0.64, 1), width 0.42s cubic-bezier(0.32, 1.25, 0.5, 1), height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1);
+  transition: transform 0.15s ease, width 0.42s cubic-bezier(0.32, 1.25, 0.5, 1), height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1);
 }
 
 .tma-dock-tab:active .tma-dock-icon { transform: scale(0.92); }
-.tma-dock-tab.active .tma-dock-icon { transform: scale(1.06) translateY(-1px); }
 
 .tma-dock-label {
   white-space: nowrap;
@@ -349,7 +324,7 @@
 /* Android / Lite Mode No-Blur Fallbacks */
 [data-lite="true"] .tma-dock-bar,
 [data-os="android"] .tma-dock-bar,
-[data-os="android"] .striver-dock-glass {
+[data-os="android"] .tma-dock-3p1-glass {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   background: #141416;
@@ -357,7 +332,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tma-dock-plate,
-  .striver-dock-selector {
+  .tma-dock-3p1-selector {
     transition: none;
   }
 }
