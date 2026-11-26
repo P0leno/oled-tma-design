@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 type ProductItem = {
   id: string;
@@ -69,20 +69,60 @@ const PRODUCTS: ProductItem[] = [
   },
 ];
 
+const CatalogIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </svg>
+);
+
+const OrdersIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </svg>
+);
+
+const ProfileIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="6" width="18" height="13" rx="3" />
+    <path d="M16 12.5h2" />
+  </svg>
+);
+
+const TABS = [
+  { id: 0 as const, label: "каталог", Icon: CatalogIcon },
+  { id: 1 as const, label: "покупки", Icon: OrdersIcon },
+  { id: 2 as const, label: "профиль", Icon: ProfileIcon },
+];
+
 /**
- * Interactive reference storefront combining sher.wtf & strivershop.ru patterns:
- * - rAF-throttled scroll-activated 8-step progressive top blur (.tma-topblur)
- * - Profile golden aura + floating halo badge + twinkling sparks + frosted pill + XP bar + copy-ID morph
- * - Hero balance card with 200deg scrim & Liquid Glass border
- * - 2x2 bg-tile grid + .rich-quote Product Sheet + [data-shine] CTA + spring dock
+ * Interactive reference storefront combining sher.wtf, strivershop.ru & Quark's 4-layer TabBar:
+ * - Quark 4-layer dock: fade curtain -> glass pill -> stretching liquid selector -> lifting tab items
+ * - Scroll-activated 8-step progressive top blur (.tma-topblur)
+ * - Open & close animated Product Sheet (animate-product-in / animate-product-out + backdrop fade)
+ * - Profile golden aura, floating halo badge, twinkling sparks, XP bar, and spring copy-ID pill
  */
 export function TmaStorefrontDemo() {
   const [tab, setTab] = useState<0 | 1 | 2>(0);
+  const [isStretching, setIsStretching] = useState(false);
+  const prevTabRef = useRef(tab);
   const [currency, setCurrency] = useState<"RUB" | "USD">("RUB");
   const [selected, setSelected] = useState<ProductItem | null>(null);
+  const [closingSheet, setClosingSheet] = useState(false);
   const [qty, setQty] = useState(1);
   const [scrolled, setScrolled] = useState(false);
   const [copiedId, setCopiedId] = useState(false);
+
+  // Quark liquid selector stretch pulse (240ms) on tab change
+  useEffect(() => {
+    if (prevTabRef.current !== tab) {
+      setIsStretching(true);
+      const timer = setTimeout(() => setIsStretching(false), 240);
+      prevTabRef.current = tab;
+      return () => clearTimeout(timer);
+    }
+  }, [tab]);
 
   // Scroll-activated 8-step TopBlur (matches sher.wtf lh() hook)
   useEffect(() => {
@@ -104,6 +144,22 @@ export function TmaStorefrontDemo() {
 
   const title = tab === 0 ? "каталог" : tab === 1 ? "покупки" : "профиль";
 
+  const closeSheet = () => {
+    if (closingSheet) return;
+    setClosingSheet(true);
+    setTimeout(() => {
+      setSelected(null);
+      setClosingSheet(false);
+    }, 360);
+  };
+
+  const handleTabSelect = (nextTab: 0 | 1 | 2) => {
+    (window as unknown as { Telegram?: { WebApp?: { HapticFeedback?: { selectionChanged?: () => void } } } })
+      .Telegram?.WebApp?.HapticFeedback?.selectionChanged?.();
+    window.scrollTo(0, 0);
+    setTab(nextTab);
+  };
+
   const copyId = async () => {
     try {
       await navigator.clipboard?.writeText("100042");
@@ -121,11 +177,19 @@ export function TmaStorefrontDemo() {
         <i /><i /><i /><i /><i /><i /><i /><i />
       </div>
 
-      {/* Sticky Header */}
+      {/* Sticky Header with Left 30x30 Brand Mark + Animated Lowercase Title */}
       <header className="sticky top-0 z-10 flex h-[var(--head-h)] items-center justify-between px-4">
-        <h1 key={title} className="animate-word-in text-[26px] font-bold tracking-[-0.02em]">
-          {title}
-        </h1>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-sm text-[var(--ui-text)] transition-transform active:scale-90"
+          >
+            ✦
+          </span>
+          <h1 key={title} className="animate-word-in truncate text-[26px] font-bold tracking-[-0.02em]">
+            {title}
+          </h1>
+        </div>
         <div className="relative flex items-center rounded-full bg-white/[0.08] p-1 text-xs font-semibold">
           {(["USD", "RUB"] as const).map((item) => (
             <button
@@ -153,7 +217,7 @@ export function TmaStorefrontDemo() {
                 <div className="flex items-center justify-end gap-2">
                   <button
                     type="button"
-                    onClick={() => setTab(2)}
+                    onClick={() => handleTabSelect(2)}
                     className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4da6ff] text-xs font-bold text-white shadow-[var(--shadow-stack)]"
                   >
                     UI
@@ -162,7 +226,7 @@ export function TmaStorefrontDemo() {
                 <div>
                   <p className="text-xs text-[var(--ui-text-2)]">Баланс</p>
                   <div className="mt-1 flex items-center gap-2.5">
-                    <span className="text-[28px] font-bold leading-none">
+                    <span key={currency} className="tma-digit-in text-[28px] font-bold leading-none">
                       {currency === "RUB" ? "0 ₽" : "$0"}
                     </span>
                     <button
@@ -185,6 +249,7 @@ export function TmaStorefrontDemo() {
                   type="button"
                   onClick={() => {
                     setSelected(item);
+                    setClosingSheet(false);
                     setQty(1);
                   }}
                   className="animate-fade-up relative grid w-full min-w-0 grid-rows-[52px_36px_auto] content-start gap-y-2 rounded-[22px] bg-[var(--color-tile)] p-3 text-left ring-1 ring-white/[0.06] transition-transform active:scale-[0.97] [clip-path:inset(0_round_22px)]"
@@ -224,7 +289,7 @@ export function TmaStorefrontDemo() {
         )}
 
         {tab === 1 && (
-          <section className="flex min-h-[55dvh] flex-col items-center justify-center text-center">
+          <section className="animate-fade-up flex min-h-[55dvh] flex-col items-center justify-center text-center">
             <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[var(--ui-card)] text-2xl ring-1 ring-white/[0.06]">
               🛍
             </div>
@@ -233,25 +298,20 @@ export function TmaStorefrontDemo() {
         )}
 
         {tab === 2 && (
-          /* Profile Hero with Golden Aura, Floating Halo Badge, XP Bar & Bento Stats */
-          <section className="relative flex flex-col gap-3 pb-6">
+          <section className="animate-fade-up relative flex flex-col gap-3 pb-6">
             <div className="relative flex flex-col items-center pt-5 pb-2 text-center">
               <div className="tma-profile-glow" aria-hidden="true" />
-
-              {/* Flanking Floating Halo Badge */}
               <div className="absolute top-6 left-[calc(50%+64px)] h-12 w-12" style={{ ["--glow" as string]: "#4fb772" }}>
                 <span className="tma-halo" aria-hidden="true" />
                 <span className="tma-spark" style={{ top: "6%", left: "2%" }} />
                 <span className="tma-spark" style={{ top: "72%", right: "-2%", animationDelay: "1.1s" }} />
                 <span className="tma-halo-item flex h-full w-full items-center justify-center text-xl">✦</span>
               </div>
-
               <div className="flex h-[104px] w-[104px] items-center justify-center rounded-full bg-[#4da6ff] text-[34px] font-bold text-white shadow-[var(--shadow-card)]">
                 UI
               </div>
               <h2 className="mt-3 text-[28px] font-bold tracking-[-0.02em]">Demo User</h2>
               <p className="text-[15px] text-[var(--ui-hint)]">@demo_handle</p>
-
               <button
                 type="button"
                 className="tma-frosted-pill mt-3 inline-flex items-center gap-1.5 px-4 py-2 text-[15px] font-semibold text-[var(--ui-hint)] transition-transform active:scale-95"
@@ -262,7 +322,6 @@ export function TmaStorefrontDemo() {
               </button>
             </div>
 
-            {/* Dual Action Pills */}
             <div className="grid grid-cols-2 gap-2.5">
               <button type="button" className="h-[58px] rounded-[22px] bg-[var(--ui-card)] text-[15px] font-semibold ring-1 ring-white/[0.05] active:scale-[0.97]">
                 Пополнить
@@ -272,7 +331,6 @@ export function TmaStorefrontDemo() {
               </button>
             </div>
 
-            {/* Loyalty XP Card */}
             <div className="rounded-[26px] bg-[var(--ui-card)] p-4 ring-1 ring-white/[0.05]">
               <div className="flex items-center justify-between gap-3">
                 <div>
@@ -292,7 +350,6 @@ export function TmaStorefrontDemo() {
               </div>
             </div>
 
-            {/* 2x2 Bento Stats + Copy ID Pill */}
             <div className="grid grid-cols-2 gap-2.5">
               <div className="rounded-[20px] bg-[var(--color-tile)] p-3.5 ring-1 ring-white/[0.05]">
                 <p className="text-xs text-[var(--ui-hint)]">Покупок</p>
@@ -323,14 +380,18 @@ export function TmaStorefrontDemo() {
         )}
       </main>
 
-      {/* Product Detail Bottom Sheet */}
+      {/* Open + Close Animated Product Detail Bottom Sheet */}
       {selected && (
         <div
-          className="fixed inset-0 z-30 flex items-end justify-center bg-[var(--scrim)] backdrop-blur-sm"
-          onClick={() => setSelected(null)}
+          className={`fixed inset-0 z-[120] flex items-end justify-center bg-[var(--scrim)] backdrop-blur-sm ${
+            closingSheet ? "tma-backdrop-out" : "tma-backdrop-in"
+          }`}
+          onClick={closeSheet}
         >
           <div
-            className="animate-product-in relative w-full max-w-[430px] rounded-t-[28px] bg-[var(--sheet-bg)] p-4 pb-6 ring-1 ring-white/[0.08]"
+            className={`relative w-full max-w-[430px] rounded-t-[34px] bg-[var(--sheet-bg)] p-4 pb-6 ring-1 ring-white/[0.08] ${
+              closingSheet ? "animate-product-out" : "animate-product-in"
+            }`}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-white/20" />
@@ -347,8 +408,8 @@ export function TmaStorefrontDemo() {
               <button
                 type="button"
                 aria-label="Закрыть"
-                onClick={() => setSelected(null)}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.08] text-lg text-[var(--ui-text)]"
+                onClick={closeSheet}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.08] text-lg text-[var(--ui-text)] transition-transform active:scale-90"
               >
                 ×
               </button>
@@ -367,7 +428,7 @@ export function TmaStorefrontDemo() {
             <div className="mt-5 flex items-center gap-2.5">
               <div className="flex h-12 items-center gap-3 rounded-full bg-[var(--sheet-card)] px-3.5 text-sm font-semibold">
                 <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))}>−</button>
-                <span className="min-w-4 text-center">{qty}</span>
+                <span key={qty} className="tma-digit-in min-w-4 text-center">{qty}</span>
                 <button type="button" onClick={() => setQty((q) => q + 1)}>+</button>
               </div>
               <button
@@ -382,27 +443,44 @@ export function TmaStorefrontDemo() {
         </div>
       )}
 
-      {/* Floating Pill Bottom Dock with Spring Active Plate */}
-      <nav className="tma-dock" aria-label="Навигация">
-        <div className="tma-dock-bar" style={{ ["--n" as string]: 3, ["--i" as string]: tab }}>
-          <span className="tma-dock-plate" aria-hidden="true" />
-          {(["каталог", "покупки", "профиль"] as const).map((label, idx) => (
-            <button
-              key={label}
-              type="button"
-              onClick={() => {
-                window.scrollTo(0, 0);
-                setTab(idx as 0 | 1 | 2);
-              }}
-              className={`relative z-10 flex h-[60px] items-center justify-center text-[12px] font-semibold transition-colors ${
-                tab === idx ? "text-[var(--ui-text)]" : "text-[var(--ui-hint)]"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </nav>
+      {/* Quark 4-Layer TabBar (Sherdrop OLED Monochrome Look) */}
+      <div className="tma-dock-wrapper">
+        {/* Layer 1: Bottom Fade Curtain */}
+        <div className="tma-dock-fade" aria-hidden="true" />
+
+        {/* Layer 2: Floating Glass Pill */}
+        <nav className="tma-dock-pill" aria-label="Навигация">
+          {/* Layer 3: Sliding & Stretching Liquid Selector */}
+          <div
+            aria-hidden="true"
+            className={`tma-dock-selector ${isStretching ? "is-stretching" : ""}`}
+            style={{
+              transform: `translate3d(calc(${tab * 100}% + ${tab * 6}px), 0, 0) ${
+                isStretching ? "scaleX(1.08) scaleY(0.96)" : "scale(1)"
+              }`,
+            }}
+          />
+
+          {/* Layer 4: Tab Items with Active Icon Lift */}
+          {TABS.map(({ id, label, Icon }) => {
+            const isActive = tab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => handleTabSelect(id)}
+                className={`tma-dock-item ${isActive ? "active" : ""}`}
+                aria-label={label}
+              >
+                <span className="tma-dock-icon">
+                  <Icon />
+                </span>
+                <span className="tma-dock-label">{label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
     </div>
   );
 }

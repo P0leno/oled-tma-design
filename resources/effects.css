@@ -1,4 +1,4 @@
-/* Sherdrop (sher.wtf) + Striver Shop (strivershop.ru) Materials, Scroll Blur & Motion Primitives */
+/* Sherdrop (sher.wtf) + Striver Shop (strivershop.ru) Materials, Open/Close & Motion Primitives */
 
 /* 1. Apple Liquid Glass / Specular Border */
 .tma-glass-bg {
@@ -43,7 +43,7 @@
   background: linear-gradient(8deg, #fff0 0%, #ffffff52 35% 65%, #fff0 100%);
 }
 
-/* 2. Scroll-Activated 8-Step Progressive Top Blur (mounts/fades when scrollY > 2) */
+/* 2. Scroll-Activated 8-Step Progressive Top Blur (activates when scrollY > 2) */
 .tma-topblur {
   position: fixed;
   top: 0;
@@ -174,9 +174,6 @@
   color: var(--ui-confirm);
   background: #4fb7722e;
 }
-.tma-copy-icon svg {
-  transition: opacity 0.15s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
 
 /* 5. Button Specular Shine Sweep */
 [data-shine="true"] {
@@ -197,7 +194,7 @@
   animation: 3s cubic-bezier(0.4, 0, 0.6, 1) infinite tma-shine-wave;
 }
 
-/* 6. Rich Quote Blocks (Striver Shop product details) */
+/* 6. Rich Quote Blocks */
 .rich-quote {
   background: #ffffff09;
 }
@@ -206,7 +203,43 @@
   background: repeating-linear-gradient(-55deg, #8f8f93 0 5px, #6f6f73 5px 10px, #515155 10px 15px);
 }
 
-/* 7. Flow Dot & Voice Shimmer */
+/* 7. Open / Close Animations for Sheets, Dialogs, Popovers & Digits */
+.tma-backdrop-in { animation: 0.2s ease-out both tma-fade-in; }
+.tma-backdrop-out { animation: 0.32s ease-in both tma-fade-out; }
+
+.animate-fade-up { animation: 0.28s cubic-bezier(0.22, 1, 0.36, 1) both tma-fade-up; }
+.animate-sheet-in { animation: 0.32s cubic-bezier(0.22, 1, 0.36, 1) both tma-sheet-in; }
+.animate-sheet-out { animation: 0.32s cubic-bezier(0.4, 0, 0.2, 1) both tma-sheet-out; }
+.animate-product-in { animation: 0.42s cubic-bezier(0.32, 0.72, 0, 1) both tma-product-in; }
+.animate-product-out { animation: 0.42s cubic-bezier(0.4, 0, 0.2, 1) both tma-product-out; }
+.animate-modal-pop { animation: 0.22s cubic-bezier(0.22, 1, 0.36, 1) both tma-modal-pop; }
+.animate-word-in { animation: 0.4s cubic-bezier(0.23, 1, 0.32, 1) both tma-word-in; }
+.animate-pill-shake { animation: 0.42s ease both tma-pill-shake; }
+
+/* Numeric Digit-Roll Spring (TopupSheet currency & amount transitions) */
+.tma-digit-in {
+  --shift: 10px;
+  display: inline-block;
+  animation-duration: 0.28s, 0.28s, 0.3s;
+  animation-name: tma-digit-translate-in, tma-digit-scale-in, tma-digit-fade-in;
+  animation-timing-function:
+    linear(0, .0839, .2765, .5054, .7208, .8946, 1.0164, 1.0877, 1.1174, 1.1172, 1.099, 1.0726, 1.0453, 1),
+    linear(0, .0894, .2863, .5104, .7128, .8706, .9782, 1.0408, 1.0685, 1.0726, 1.0631, 1.0476, 1.0313, 1.0173, 1),
+    cubic-bezier(0.25, 0.1, 0.35, 1);
+  animation-fill-mode: both;
+}
+
+.tma-digit-out {
+  --shift: -10px;
+  display: inline-block;
+  pointer-events: none;
+  animation-duration: 0.22s, 0.22s, 0.22s;
+  animation-name: tma-digit-translate-out, tma-digit-scale-out, tma-digit-fade-out;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-fill-mode: both;
+}
+
+/* Flow Dot & Voice Shimmer */
 .flow-dot {
   position: absolute;
   top: calc(50% - 2px);
@@ -226,14 +259,6 @@
   animation: 1.8s linear infinite tma-think-shimmer;
 }
 
-/* 8. Motion Utilities & View Transitions */
-.animate-fade-up { animation: 0.28s cubic-bezier(0.22, 1, 0.36, 1) both tma-fade-up; }
-.animate-sheet-in { animation: 0.32s cubic-bezier(0.22, 1, 0.36, 1) both tma-sheet-in; }
-.animate-product-in { animation: 0.42s cubic-bezier(0.32, 0.72, 0, 1) both tma-product-in; }
-.animate-product-out { animation: 0.42s cubic-bezier(0.4, 0, 0.2, 1) both tma-product-out; }
-.animate-word-in { animation: 0.4s cubic-bezier(0.23, 1, 0.32, 1) both tma-word-in; }
-.animate-pill-shake { animation: 0.42s ease both tma-pill-shake; }
-
 ::view-transition-old(root) {
   animation: 0.2s cubic-bezier(0.26, 0.08, 0.25, 1) both tma-slide-out;
 }
@@ -242,14 +267,24 @@
 }
 
 @keyframes tma-topblur-in { 0% { opacity: 0; } }
+@keyframes tma-fade-in { 0% { opacity: 0; } to { opacity: 1; } }
+@keyframes tma-fade-out { 0% { opacity: 1; } to { opacity: 0; } }
 @keyframes tma-shine-wave { 0% { transform: translateX(-100%); } 50%, 100% { transform: translateX(100%); } }
 @keyframes tma-fade-up { 0% { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes tma-sheet-in { 0% { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes tma-sheet-out { to { opacity: 0; transform: translateY(100%); } }
 @keyframes tma-product-in { 0% { transform: translateY(100vh); } }
 @keyframes tma-product-out { to { transform: translateY(100vh); } }
+@keyframes tma-modal-pop { 0% { opacity: 0; transform: translateY(8px) scale(0.96); } }
 @keyframes tma-word-in { 0% { opacity: 0; transform: translateY(6px); } }
 @keyframes tma-slide-in { 0% { opacity: 0; filter: blur(2px); transform: scale(0.99); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
 @keyframes tma-slide-out { 0% { opacity: 1; filter: blur(0); transform: scale(1); } to { opacity: 0; filter: blur(2px); transform: scale(1.02); } }
+@keyframes tma-digit-translate-in { 0% { translate: 0 var(--shift); } to { translate: 0; } }
+@keyframes tma-digit-scale-in { 0% { scale: 0.5; } to { scale: 1; } }
+@keyframes tma-digit-fade-in { 0% { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: blur(0); } }
+@keyframes tma-digit-translate-out { 0% { translate: 0; } to { translate: 0 var(--shift); } }
+@keyframes tma-digit-scale-out { 0% { scale: 1; } to { scale: 0.5; } }
+@keyframes tma-digit-fade-out { 0% { opacity: 1; filter: blur(0); } to { opacity: 0; filter: blur(2px); } }
 @keyframes tma-halo-pulse { 0%, 100% { opacity: 0.7; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
 @keyframes tma-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-5px) rotate(3deg); } }
 @keyframes tma-twinkle { 0%, 100% { opacity: 0; transform: scale(0.4); } 50% { opacity: 1; transform: scale(1); } }
