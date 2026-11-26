@@ -40,7 +40,7 @@ When the user specifies a command (or clearly asks for one of these scopes), loa
 
 ## Core Non-Negotiable Rules
 
-1. **Force-Override Telegram Theme Vars**: Always override `--tg-theme-bg-color` (`#212121`) and `--tg-theme-button-color` (`#8774e1`) in `:root` with `#000000` and `#f3f3f3`/`#111111` ([resources/tokens.css](./resources/tokens.css)).
+1. **Force-Override Telegram Theme Vars**: Always override `--tg-theme-bg-color` (`#212121`) and `--tg-theme-button-color` (`#8774e1`) in `:root` with `#000000` and `#f3f3f3`/`#111111` ([resources/tokens.css](./resources/tokens.css)), and import 1-to-1 glass & card classes from [resources/cards-and-glass.css](./resources/cards-and-glass.css).
 2. **Real Motion, Not Static CSS**: Every sheet needs **both** open and close transitions (`animate-product-in`/`out`, `animate-sheet-in`/`out`, `tma-backdrop-in`/`out`), every dock pill needs pointer-drag + `.is-stretching` + tint-shift, and sticky scrolling needs the 8-step `.tma-topblur` (`scrollY > 2`).
 3. **Strict Icon Sourcing**: Follow [references/icons-and-assets.md](./references/icons-and-assets.md) (`lucide-react` for UI chrome, Simple Icons in soft circles for brands, Lottie/TGS for stickers/empty states, `PaperTexture` for 16:9 product banners).
 
@@ -50,6 +50,6 @@ When the user specifies a command (or clearly asks for one of these scopes), loa
 - Effects, open/close physics, Profile scroll blur & GLSL shaders: [references/effects-and-shaders.md](./references/effects-and-shaders.md)
 - Screen & card anatomy (`2×2` tiles, `.rich-quote`, Bento, tool sheets): [references/screens-and-components.md](./references/screens-and-components.md)
 - Icon sourcing & logo placement: [references/icons-and-assets.md](./references/icons-and-assets.md)
-- Tokens & typography: [references/tokens-and-motion.md](./references/tokens-and-motion.md) · [resources/tokens.css](./resources/tokens.css) · [resources/effects.css](./resources/effects.css)
+- Tokens, 1-to-1 glass & cards CSS: [references/tokens-and-motion.md](./references/tokens-and-motion.md) · [resources/tokens.css](./resources/tokens.css) · [resources/cards-and-glass.css](./resources/cards-and-glass.css) · [resources/effects.css](./resources/effects.css)
 - Routes & Telegram `initData` API schemas: [references/site-structure-and-api.md](./references/site-structure-and-api.md)
 - Working dual-variation React demo: [examples/TmaStorefrontDemo.tsx](./examples/TmaStorefrontDemo.tsx)

@@ -20,24 +20,31 @@
 
 ---
 
-## 2. Exact Card Anatomy Inside Every Menu
+## 2. 1-to-1 Glass Surfaces & Cards (Verbatim CSS in `resources/cards-and-glass.css`)
 
-### A. `2×2` Grid Product / Category Tile (`Home`, `Category`, `Purchases Suggestions`)
-- **Container**: `grid w-full min-w-0 grid-rows-[58px_36px_auto] content-start gap-y-2.5 rounded-[22px] bg-[#151517] p-3 text-left ring-1 ring-white/[0.06] transition-transform active:scale-[0.97] [clip-path:inset(0_round_22px)]`.
-- **Row 1 (`58px`)**: Left `36–44px` animated emoji/brand icon + Top-right `NEW` pill (`bg-[#232327] px-2.5 py-0.5 rounded-full text-[11px] font-bold`).
-- **Row 2 (`36px`)**: 1–2 line title (`14px` semibold, `#f3f3f3`, `leading-snug`).
-- **Row 3 (`auto`)**: Left `от X ₽` / `699 ₽` (`15px` bold, tabular-nums) + Right stock (`4 шт` amber `#f5a623`, `нэту` muted `#616161`, `∞` muted) + `2px` bottom stock bar (`bg-[#303036]` track, amber/white fill).
-- **Cutout Sticker Overlay**: Out-of-stock or hyped items anchor a cutout `.webp` sticker (`right-0 bottom-0`), cleanly clipped by `[clip-path:inset(0_round_22px)]`.
+### Glass Surfaces (Exact 1-to-1)
+- **Hero Utility Glass Buttons (`.tma-hero-glass-btn`)**:
+  - `Обои` button: `26×26`, `rounded-full`, `border: 1px solid rgba(255,255,255,0.04)`, `background: rgba(255,255,255,0.05)`, `color: rgba(255,255,255,0.75)`, `backdrop-filter: blur(12px)`, `active:scale(0.90)`.
+  - `+` Balance button: `26×26`, `border: 1px solid rgba(255,255,255,0.06)`, `background: rgba(255,255,255,0.08)`, `color: #ffffff`, `backdrop-filter: blur(12px)`, `active:scale(0.90)`.
+- **Frosted Balance Pill (`.tma-frosted-pill`)**: `h-8 (32px)`, `px-4 pr-3`, `rounded-full`, `background: rgba(255,255,255,0.08)` (`rgba(255,255,255,0.14)` on-media), `backdrop-filter: blur(12px)`, `active:scale(0.95)`.
+- **Liquid Glass Modal Button (`.tma-liquid-btn`)**: `44×44`, `rounded-[22px]`, `background: var(--glass-tint-background)`, `backdrop-filter: blur(8px)`, `box-shadow: 0 0 10px #0000001a`, native `-apple-visual-effect: -apple-system-glass-material` when supported.
+- **Specular Ring (`.tma-glass-border`)**: `1px` `mask-composite: exclude` ring with `linear-gradient(8deg, #fff0 0%, #ffffffe6 35% 65%, #fff0 100%)` + `mix-blend-mode: overlay`.
+- **Dock Glass**: Striver (`#18181bd1`, `backdrop-filter: blur(24px)`, `border: 1px solid rgba(255,255,255,0.04)`, `shadow-[var(--shadow-nav)]`); Sherdrop (`#12121299`, `backdrop-filter: blur(12px)`, `border-top: 1px solid #ffffff0d`).
 
-### B. Wide Horizontal Cards (`Category Link`, `Checker`, `Referral`, `Out-of-Stock Featured`)
-- Full-width (`col-span-full`), `rounded-[22px]`, `bg-[#151517]` / `#121212`, `p-3.5`–`p-4`, `flex items-center gap-3`, `active:scale-[0.98]`: left `40×40` icon, center title + 1-line truncated subtitle (`#9a9a9a`), right `→` / `›` chevron or price + stock stack.
-
-### C. Rich Info Callout Cards (`.rich-quote` in Product Sheets)
-- `relative overflow-hidden rounded-2xl bg-[#ffffff09] p-3 pl-4 text-sm` with a `4px` left vertical `.rich-quote-bar` (`repeating-linear-gradient(-55deg, #8f8f93 0 5px, #6f6f73 5px 10px, #515155 10px 15px)`), emoji + bold heading (`Что входит:`, `Как получить?`, `Как активировать?`) + body (`#bababa`).
-
-### D. Profile Bento `2×2` Stats (`striver`) & Loyalty Card (`sherdrop`)
-- **Striver Profile Hero**: Blurred user avatar backdrop (`scale-125 blur-[44px] opacity-70`) OR 4 concentric gift stamp rings (`r: 84/128/172/216`) + `setHeaderColor()` sync, orbiting gifts (`70ms` stagger), frosted `Баланс: 0 ₽ >` pill, 2-col `Пополнить | Передать`, **`2×2` Bento grid** (`rounded-[20px] bg-[#151517] p-3.5`: `Покупок`, `Потрачено`, `С нами`, `ID` copy), and referral card.
-- **Sherdrop Profile**: Golden `#efb14633` radial aura, flanking halo gift badges, Loyalty XP card (`8px` gradient track + `Голос за канал`), and grouped `.st-list` menu rows (`min-height: 64px`, `1px solid #8c8c8c33`).
+### Cards (Exact 1-to-1)
+- **Hero Balance Card (`.tma-hero-card`)**: `h-[196px] rounded-[28px] bg-surface (#232327) shadow-[var(--shadow-card)]` + `200deg` scrim `linear-gradient(200deg,#0000000d 0%,#00000040 45%,#000000b8 100%)` + `--hero-shine`.
+- **Icon Spotlight (`.tma-spot`)**: `58×58` (on `2×2` tiles) or `46×46` (on method rows) circle with `background-image: var(--spot-bg)` (`radial-gradient(closest-side, #ffffff1c, #ffffff08 60%, transparent)`).
+- **`2×2` Product Tile (`.tma-tile-card`)**: `grid grid-rows-[58px_36px_auto] content-start gap-y-2.5 rounded-[22px] bg-tile (#151517) p-3 [clip-path:inset(0_round_22px)] active:scale-[0.97]`:
+  - `NEW` badge (`.tma-badge-new`): `top-3 right-3`, `rounded-full bg-overlay/[0.08] px-2.5 py-[3px] text-[11.5px] leading-4 font-bold text-ink`.
+  - Title (`.tma-tile-title`): `line-clamp-2 leading-[18px] font-medium`.
+  - Price (`.tma-tile-price`): `от` (`13px` `#9a9a9a`) + value (`17px` or `19px` `font-semibold tracking-[-0.02em] tabular-nums`) + `₽` (`13px` `#9a9a9a`); stock right (`4 шт` `#f5a623`, `нэту` `#616161`, `∞` `#616161`); `2px` bottom bar (`#303036` track). Add `pr-[84px]` when cutout sticker sits bottom-right.
+- **Sherdrop Tile (`.st-card` / `.st-card.wide`)**: `min-height: 148px; padding: 18px; border-radius: 22px; background: #121212; gap: 22px` (`wide` = `flex-row grid-column: 1/-1 padding: 16px 20px`), `.st-go` pill (`#ffffff14`, `padding: 8px 16px`, `rounded-full`).
+- **Profile Bento Tile (`.tma-bento-tile`)**: `rounded-[22px] bg-tile (#151517) p-4`, label `12.5px` `#9a9a9a`, value `19px font-semibold tracking-[-0.02em] tabular-nums`, hint `12px` `#616161`.
+- **Grouped Cell List (`.tma-cell-group`)**: `overflow-hidden rounded-[28px] bg-cell (#232327)` with `ml-[18px] h-px bg-separator (#303036)` dividers.
+- **Payment / Method Row (`.tma-method-row`)**: `rounded-[20px] bg-[#151517] py-2.5 pr-4 pl-2.5 gap-3 active:scale-[0.985]` + `46×46` `.tma-spot` icon left + `15px font-semibold` title + `12.5px` `#9a9a9a` subtitle.
+- **Rich Quote Block (`.rich-quote`)**: `rounded-[10px] bg-[#ffffff09] py-2.5 pr-3.5 pl-[15px]` + `4px` `.rich-quote-bar` (`repeating-linear-gradient(-55deg, #8f8f93 0 5px, #6f6f73 5px 10px, #515155 10px 15px)`).
+- **Share Circle (`.tma-share-btn`)**: `54×54 rounded-[22px] bg-raised (#121214) active:scale-90`.
+- **Loyalty & Profile List**: `.tma-loyalty-card` (`rounded-[26px] bg-[#121212] p-[14px_16px_12px]`) & `.tma-profile-list` (`rounded-[26px] bg-[#121212]`, rows `min-height: 64px` divided by `1px solid #8c8c8c33`).
 
 ### E. Interactive Tool Sheets (`striver`)
 - **Claude API (`/claude`)**: Paper-textured mascot card, `.flow-dot` animated track + `steps(36,end)` pixel sprite, `$1` FX rate, expandable model accordions with copyable monospace slugs, tool/OS CLI tabs, sticky `Купить ключ · от 149 ₽` + share button.

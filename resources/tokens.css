@@ -73,11 +73,15 @@
   --tg-theme-accent-text-color: var(--ui-text) !important;
 
   /* Elevation */
+  --spot-bg: radial-gradient(closest-side, #ffffff1c, #ffffff08 60%, transparent);
+  --hero-shine: radial-gradient(110% 90% at 100% 0%, #ffffff13, transparent 62%);
+  --about-avatar: linear-gradient(180deg, #1c1c1c 0%, #4a4a4a 100%);
   --scrim: #0000008c;
   --shadow-card: 0 14px 40px #0000008c;
   --shadow-nav: 0 10px 34px #00000073;
   --shadow-float: 0 8px 26px #00000061;
   --shadow-stack: 0 3px 8px #00000080;
+  --shadow-soft: 0 0 #0000;
 }
 
 .app-body {

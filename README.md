@@ -77,7 +77,8 @@ git clone https://github.com/P0leno/sherdrop-tma-design.git .agents/skills/sherd
 | [`references/icons-and-assets.md`](./references/icons-and-assets.md) | Источники иконок (`lucide-react`, Simple Icons, `.tgs`/Lottie), баннеры и позиции логотипа |
 | [`references/tokens-and-motion.md`](./references/tokens-and-motion.md) | Токены `--color-*` (`.sv`) и `--ui-*`, типографика, тени и кривые |
 | [`references/site-structure-and-api.md`](./references/site-structure-and-api.md) | Роуты, `Authorization: tma <initData>` и карта API для `strivershop.ru` и `sher.wtf` |
-| [`resources/tokens.css`](./resources/tokens.css) | OLED-токены + стили для обоих доков (`striver-dock-*` и `tma-dock-*`) со stretch и сменой оттенка |
+| [`resources/tokens.css`](./resources/tokens.css) | OLED-токены (`--spot-bg`, `--hero-shine`) + стили обоих доков со stretch и сменой оттенка |
+| [`resources/cards-and-glass.css`](./resources/cards-and-glass.css) | **1-в-1 стили всех стёкол и карточек** (`tma-hero-*`, `tma-tile-card`, `st-card`, `tma-bento-tile`, `tma-cell-group`, `tma-method-row`, `.rich-quote`, `tma-share-btn`) |
 | [`resources/effects.css`](./resources/effects.css) | 8-step `.tma-topblur`, blur-фон профиля, open/close анимации шторки, `[data-shine]` и `.rich-quote` |
 | [`examples/TmaStorefrontDemo.tsx`](./examples/TmaStorefrontDemo.tsx) | Живое React-демо с переключателем `striver ↔ sherdrop`, drag-доком, `.rich-quote` и Bento-профилем |
 

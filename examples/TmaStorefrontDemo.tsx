@@ -269,17 +269,18 @@ export function TmaStorefrontDemo() {
       <main className="app-body px-4 pt-1.5">
         {tab === 0 && (
           <>
-            {/* Hero Balance Card */}
-            <section className="relative h-[196px] overflow-hidden rounded-[28px] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)]">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(110,168,204,0.28),transparent_55%),linear-gradient(200deg,rgba(255,255,255,0.06)_0%,rgba(0,0,0,0.3)_45%,rgba(0,0,0,0.78)_100%)]" />
-              <div className="tma-glass-border tma-glass-border--muted" aria-hidden="true" />
+            {/* Hero Balance Card (1-to-1) */}
+            <section className="tma-hero-card p-5">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(110,168,204,0.28),transparent_55%)]" />
+              <div className="tma-hero-scrim" />
+              <div className="tma-hero-shine" />
               <div className="relative flex h-full flex-col justify-between">
                 <div className="flex items-start justify-between">
                   <span className="text-[17px] font-bold tracking-[-0.02em] text-white">
                     {variant === "striver" ? "StriverAI Shop" : ""}
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="flex h-[26px] w-[26px] items-center justify-center rounded-full bg-white/15 text-xs">🖼</span>
+                    <button type="button" aria-label="Обои" className="tma-hero-glass-btn text-xs">🖼</button>
                     <button
                       type="button"
                       onClick={() => handleSelectTab(3)}
@@ -293,11 +294,7 @@ export function TmaStorefrontDemo() {
                   <p className="text-[11px] font-semibold tracking-wider text-white/70 uppercase">Баланс</p>
                   <div className="mt-1 flex items-center gap-2.5">
                     <span className="text-[28px] font-bold leading-none text-white">0 ₽</span>
-                    <button
-                      type="button"
-                      aria-label="Пополнить баланс"
-                      className="flex h-[26px] w-[26px] items-center justify-center rounded-full bg-white/15 text-sm font-semibold text-white active:scale-95"
-                    >
+                    <button type="button" aria-label="Пополнить баланс" className="tma-hero-glass-btn tma-hero-glass-btn--plus text-sm font-semibold">
                       +
                     </button>
                   </div>
@@ -305,7 +302,7 @@ export function TmaStorefrontDemo() {
               </div>
             </section>
 
-            {/* 2x2 bg-tile Product Grid */}
+            {/* 2x2 bg-tile Product Grid (1-to-1) */}
             <section className="mt-2.5 grid grid-cols-2 gap-2.5">
               {PRODUCTS.map((item) => (
                 <button
@@ -316,28 +313,22 @@ export function TmaStorefrontDemo() {
                     setClosingSheet(false);
                     setQty(1);
                   }}
-                  className="animate-fade-up relative grid w-full min-w-0 grid-rows-[58px_36px_auto] content-start gap-y-2.5 rounded-[22px] bg-[var(--color-tile)] p-3 text-left ring-1 ring-white/[0.06] transition-transform active:scale-[0.97] [clip-path:inset(0_round_22px)]"
+                  className="tma-tile-card animate-fade-up"
                 >
-                  <div className="flex items-start justify-between">
+                  <div className="tma-spot h-[58px] w-[58px]">
                     <span
-                      className="h-10 w-10 rounded-full"
+                      className="h-11 w-11 rounded-full"
                       style={{ background: `radial-gradient(circle, ${item.accent}44, ${item.accent}18)` }}
                     />
-                    {item.badge && (
-                      <span className="rounded-full bg-[var(--color-surface)] px-2.5 py-0.5 text-[10px] font-bold text-[var(--color-ink)]">
-                        {item.badge}
-                      </span>
-                    )}
                   </div>
-                  <span className="self-start text-[13.5px] font-semibold leading-snug text-[var(--color-ink)]">
-                    {item.title}
-                  </span>
+                  {item.badge && <span className="tma-badge-new absolute top-3 right-3">{item.badge}</span>}
+                  <span className="tma-tile-title text-[14px]">{item.title}</span>
                   <div>
-                    <div className="flex items-baseline justify-between text-xs">
-                      <span className={`font-bold ${item.progress === 0 ? "text-[var(--color-ink-faint)]" : "text-[var(--color-ink)]"}`}>
-                        {item.priceLabel}
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className={`tma-tile-price ${item.progress === 0 ? "tma-tile-price--soldout" : ""}`}>
+                        <span className="tma-tile-price-num">{item.priceLabel}</span>
                       </span>
-                      <span className={item.lowStock ? "font-semibold text-[var(--color-warning)]" : "text-[var(--color-ink-faint)]"}>
+                      <span className={item.lowStock ? "text-xs font-semibold text-[var(--color-warning)]" : "text-xs text-[var(--color-ink-faint)]"}>
                         {item.stockLabel}
                       </span>
                     </div>
@@ -504,6 +495,7 @@ export function TmaStorefrontDemo() {
               >
                 Купить · {selected.price * qty} ₽
               </button>
+              <button type="button" aria-label="Поделиться" className="tma-share-btn text-white">✈</button>
             </div>
           </div>
         </div>
