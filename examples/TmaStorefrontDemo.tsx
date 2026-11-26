@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
+type Variant = "striver" | "sherdrop";
+
 type ProductItem = {
   id: string;
   title: string;
@@ -15,111 +17,129 @@ type ProductItem = {
 
 const PRODUCTS: ProductItem[] = [
   {
-    id: "tg-aged",
-    title: "Аккаунты Telegram",
-    price: 104,
-    priceLabel: "от 52 ₽",
-    stockLabel: "1093 шт",
-    progress: 100,
-    accent: "#119af5",
+    id: "gemini",
+    title: "Gemini Plus на 6 месяцев",
+    price: 325,
+    priceLabel: "325 ₽",
+    stockLabel: "нэту",
+    badge: "NEW",
+    progress: 0,
+    accent: "#4da6ff",
     description: [
-      { heading: "Что входит:", body: "Аккаунты с отлегой 30–60+ дней, чистая история, выдача сразу после оплаты." },
-      { heading: "Как получить?", body: "После оплаты код входа и данные появятся в разделе «Покупки»." },
+      { heading: "Что входит:", body: "Gemini Pro, Deep Research, VEO, 400 GB облака — подписка на 6 месяцев." },
+      { heading: "Как получить?", body: "После оплаты бот выдаст ссылку на страницу активации." },
     ],
   },
   {
-    id: "sms",
-    title: "Номера для SMS",
-    price: 12,
-    priceLabel: "от 8 ₽",
+    id: "claude",
+    title: "Claude API для любых агентов",
+    price: 149,
+    priceLabel: "от 149 ₽",
+    stockLabel: "∞",
+    badge: "NEW",
+    progress: 100,
+    accent: "#e07a5f",
+    description: [
+      { heading: "Что входит:", body: "Единый API-ключ для Claude Code, Cursor, Codex и OpenCode по ценам Anthropic." },
+    ],
+  },
+  {
+    id: "chatgpt-go",
+    title: "ChatGPT GO 1 месяц",
+    price: 699,
+    priceLabel: "699 ₽",
     stockLabel: "4 шт",
     badge: "NEW",
     lowStock: true,
-    progress: 22,
-    accent: "#4fb772",
+    progress: 24,
+    accent: "#ededed",
     description: [
-      { heading: "Что входит:", body: "Одноразовый номер для приёма SMS под OpenAI, Claude, Google и 700+ сервисов." },
+      { heading: "Что входит:", body: "Официальная подписка на ваш аккаунт, память, проекты, голосовой режим." },
+      { heading: "Как активировать?", body: "Вставьте session-токен на странице активации после оплаты." },
     ],
   },
   {
-    id: "ai",
-    title: "ИИ-подписки",
-    price: 699,
-    priceLabel: "от 82 ₽",
-    stockLabel: "21 шт",
-    badge: "NEW",
-    progress: 68,
-    accent: "#8ab4f8",
-    description: [
-      { heading: "Что входит:", body: "Официальные подписки и API-ключи (Claude, ChatGPT, Gemini) с гарантией срока." },
-    ],
-  },
-  {
-    id: "mail",
-    title: "Почты",
+    id: "aiphoto",
+    title: "Создать/редакт фото GPT Image",
     price: 10,
-    priceLabel: "от 8 ₽",
+    priceLabel: "от 10 ₽",
     stockLabel: "∞",
     badge: "NEW",
     progress: 100,
     accent: "#efb146",
     description: [
-      { heading: "Что входит:", body: "Почтовые аккаунты с проверкой пригодности под выбранный сервис и домен." },
+      { heading: "Как работает:", body: "Выберите стиль (PS2, 80-е, 16-bit) или опишите сцену — результат придёт в чат без сжатия." },
     ],
   },
 ];
 
-const CatalogIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="11" cy="11" r="7" />
-    <path d="m20 20-3.5-3.5" />
+const ShopIcon = () => (
+  <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M6 7h12l1 12H5L6 7Z" />
+    <path d="M9 7a3 3 0 0 1 6 0" />
   </svg>
 );
 
-const OrdersIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+const PurchasesIcon = () => (
+  <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="4" y="5" width="16" height="14" rx="3" />
+    <path d="m9 12 2 2 4-4" />
+  </svg>
+);
+
+const AboutIcon = () => (
+  <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="12" cy="12" r="9" />
-    <path d="M12 7v5l3 2" />
+    <path d="M12 11v5" />
+    <circle cx="12" cy="8" r="0.6" fill="currentColor" />
   </svg>
 );
 
 const ProfileIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="3" y="6" width="18" height="13" rx="3" />
-    <path d="M16 12.5h2" />
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="8" r="4" />
+    <path d="M5 20a7 7 0 0 1 14 0" />
   </svg>
 );
 
-const TABS = [
-  { id: 0 as const, label: "каталог", Icon: CatalogIcon },
-  { id: 1 as const, label: "покупки", Icon: OrdersIcon },
-  { id: 2 as const, label: "профиль", Icon: ProfileIcon },
+const STRIVER_TABS = [
+  { id: 0 as const, label: "Товары", Icon: ShopIcon },
+  { id: 1 as const, label: "Покупки", Icon: PurchasesIcon },
+  { id: 2 as const, label: "О шопе", Icon: AboutIcon },
+];
+
+const SHERDROP_TABS = [
+  { id: 0 as const, label: "каталог", Icon: ShopIcon },
+  { id: 1 as const, label: "покупки", Icon: PurchasesIcon },
+  { id: 3 as const, label: "профиль", Icon: ProfileIcon },
 ];
 
 /**
- * Interactive reference storefront combining sher.wtf & strivershop.ru:
- * - Original Sherdrop glass dock (#12121299 + blur(12px) + #252525 plate)
- * - Stretch + subtle tint-shift under the pill on click switch OR pointer drag
- * - Scroll-activated 8-step progressive top blur (.tma-topblur)
- * - Open & close animated Product Sheet (animate-product-in / animate-product-out + backdrop fade)
- * - Profile golden aura, floating halo badge, twinkling sparks, XP bar, and spring copy-ID pill
+ * Interactive reference storefront defaulting to StriverAI Shop (strivershop.ru)
+ * with live variant switcher (Striver <-> Sherdrop):
+ * - Striver (default): 3+1 frosted dock (drag-scrub + stretch + pill tint-shift) + detached Profile button + Voice Orb
+ * - Sherdrop (variant): unified 3-tab glass pill + sticky header + 8-step scroll blur + Loyalty XP card
+ * - Open & close animated .rich-quote Product Sheet + [data-shine="true"] CTA
  */
 export function TmaStorefrontDemo() {
-  const [tab, setTab] = useState<0 | 1 | 2>(0);
+  const [variant, setVariant] = useState<Variant>("striver");
+  // tab: 0=Shop, 1=Purchases, 2=About (Striver), 3=Profile
+  const [tab, setTab] = useState<0 | 1 | 2 | 3>(0);
   const [dragProgress, setDragProgress] = useState<number | null>(null);
   const [isStretching, setIsStretching] = useState(false);
-  const dockRef = useRef<HTMLElement | null>(null);
+  const dockRef = useRef<HTMLDivElement | null>(null);
   const dragStartRef = useRef<{ x: number; moved: boolean } | null>(null);
   const prevTabRef = useRef(tab);
 
-  const [currency, setCurrency] = useState<"RUB" | "USD">("RUB");
   const [selected, setSelected] = useState<ProductItem | null>(null);
   const [closingSheet, setClosingSheet] = useState(false);
   const [qty, setQty] = useState(1);
   const [scrolled, setScrolled] = useState(false);
   const [copiedId, setCopiedId] = useState(false);
 
-  // Trigger stretch + tint-shift pulse (240ms) on tab change
+  const activePillTabs = variant === "striver" ? STRIVER_TABS : SHERDROP_TABS;
+  const pillIndex = activePillTabs.findIndex((t) => t.id === tab);
+
   useEffect(() => {
     if (prevTabRef.current !== tab) {
       setIsStretching(true);
@@ -129,7 +149,6 @@ export function TmaStorefrontDemo() {
     }
   }, [tab]);
 
-  // Scroll-activated 8-step TopBlur (matches sher.wtf lh() hook)
   useEffect(() => {
     let raf = 0;
     const update = () => {
@@ -147,8 +166,6 @@ export function TmaStorefrontDemo() {
     };
   }, []);
 
-  const title = tab === 0 ? "каталог" : tab === 1 ? "покупки" : "профиль";
-
   const closeSheet = () => {
     if (closingSheet) return;
     setClosingSheet(true);
@@ -158,36 +175,31 @@ export function TmaStorefrontDemo() {
     }, 360);
   };
 
-  const handleTabSelect = (nextTab: 0 | 1 | 2) => {
+  const handleSelectTab = (nextTab: 0 | 1 | 2 | 3) => {
     (window as unknown as { Telegram?: { WebApp?: { HapticFeedback?: { selectionChanged?: () => void } } } })
       .Telegram?.WebApp?.HapticFeedback?.selectionChanged?.();
     window.scrollTo(0, 0);
     setTab(nextTab);
   };
 
-  // Drag / scrub pill across tabs with stretch + tint-shift under the pill
-  const handleDockPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+  const handleDockPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     dragStartRef.current = { x: e.clientX, moved: false };
   };
 
-  const handleDockPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+  const handleDockPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const start = dragStartRef.current;
-    const bar = dockRef.current;
-    if (!start || !bar) return;
+    const grid = dockRef.current;
+    if (!start || !grid) return;
     if (!start.moved && Math.abs(e.clientX - start.x) < 6) return;
     start.moved = true;
-    if (!bar.hasPointerCapture(e.pointerId)) {
-      bar.setPointerCapture(e.pointerId);
-    }
-    const rect = bar.getBoundingClientRect();
-    const innerWidth = rect.width - 8;
-    const cellWidth = innerWidth / TABS.length;
-    const relX = e.clientX - rect.left - 4 - cellWidth / 2;
-    const clamped = Math.max(0, Math.min(TABS.length - 1, relX / cellWidth));
-    setDragProgress(clamped);
+    if (!grid.hasPointerCapture(e.pointerId)) grid.setPointerCapture(e.pointerId);
+    const rect = grid.getBoundingClientRect();
+    const cellW = rect.width / activePillTabs.length;
+    const relX = e.clientX - rect.left - cellW / 2;
+    setDragProgress(Math.max(0, Math.min(activePillTabs.length - 1, relX / cellW)));
   };
 
-  const handleDockPointerEnd = (e: React.PointerEvent<HTMLElement>) => {
+  const handleDockPointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
     const start = dragStartRef.current;
     dragStartRef.current = null;
     if (!start?.moved || dragProgress === null) {
@@ -197,62 +209,64 @@ export function TmaStorefrontDemo() {
     if (dockRef.current?.hasPointerCapture(e.pointerId)) {
       dockRef.current.releasePointerCapture(e.pointerId);
     }
-    const snapped = Math.round(dragProgress) as 0 | 1 | 2;
+    const snapped = activePillTabs[Math.round(dragProgress)].id;
     setDragProgress(null);
-    handleTabSelect(snapped);
+    handleSelectTab(snapped);
   };
 
   const copyId = async () => {
     try {
       await navigator.clipboard?.writeText("100042");
     } catch {
-      // Clipboard optional in sandboxed preview
+      // Optional in sandboxed preview
     }
     setCopiedId(true);
     setTimeout(() => setCopiedId(false), 1800);
   };
 
-  const plateIndex = dragProgress ?? tab;
-  const activeVisualTab = dragProgress !== null ? Math.round(dragProgress) : tab;
-  const plateStretching = dragProgress !== null || isStretching;
+  const currentSlideIdx = dragProgress ?? (pillIndex === -1 ? 0 : pillIndex);
+  const pillVisible = dragProgress !== null || pillIndex !== -1;
+  const pillStretching = dragProgress !== null || isStretching;
 
   return (
-    <div className="sv relative mx-auto min-h-[100dvh] max-w-[430px] overflow-x-clip bg-base text-[var(--ui-text)]">
-      {/* Scroll-Activated 8-Step Progressive Top Blur */}
+    <div className="sv relative mx-auto min-h-[100dvh] max-w-[430px] overflow-x-clip bg-base text-[var(--color-ink)]">
+      {/* Scroll-Activated 8-Step Top Blur */}
       <div className="tma-topblur" data-active={scrolled ? "true" : undefined} aria-hidden="true">
         <i /><i /><i /><i /><i /><i /><i /><i />
       </div>
 
-      {/* Sticky Header with Left 30x30 Brand Mark + Animated Lowercase Title */}
-      <header className="sticky top-0 z-10 flex h-[var(--head-h)] items-center justify-between px-4">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-sm text-[var(--ui-text)] transition-transform active:scale-90"
-          >
-            ✦
-          </span>
-          <h1 key={title} className="animate-word-in truncate text-[26px] font-bold tracking-[-0.02em]">
-            {title}
-          </h1>
-        </div>
-        <div className="relative flex items-center rounded-full bg-white/[0.08] p-1 text-xs font-semibold">
-          {(["USD", "RUB"] as const).map((item) => (
+      {/* Variation Switcher Bar (for previewing Striver default vs Sherdrop variant) */}
+      <div className="sticky top-0 z-20 flex items-center justify-between px-4 pt-2 pb-1">
+        {variant === "sherdrop" ? (
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-white/[0.08] text-sm">✦</span>
+            <h1 className="animate-word-in text-[24px] font-bold tracking-[-0.02em]">
+              {tab === 0 ? "каталог" : tab === 1 ? "покупки" : "профиль"}
+            </h1>
+          </div>
+        ) : (
+          <span className="text-xs font-medium text-[var(--color-ink-dim)]">StriverAI Shop · Base</span>
+        )}
+        <div className="flex items-center rounded-full bg-white/[0.08] p-0.5 text-[11px] font-semibold">
+          {(["striver", "sherdrop"] as const).map((v) => (
             <button
-              key={item}
+              key={v}
               type="button"
-              onClick={() => setCurrency(item)}
-              className={`rounded-full px-3 py-1 transition-colors ${
-                currency === item ? "bg-[var(--ui-card-raised)] text-white" : "text-[var(--ui-hint)]"
+              onClick={() => {
+                setVariant(v);
+                if (v === "sherdrop" && tab === 2) setTab(3);
+              }}
+              className={`rounded-full px-2.5 py-1 transition-colors ${
+                variant === v ? "bg-[var(--ui-card-raised)] text-white" : "text-[var(--ui-hint)]"
               }`}
             >
-              {item === "USD" ? "$" : "₽"}
+              {v}
             </button>
           ))}
         </div>
-      </header>
+      </div>
 
-      <main className="app-body px-4 pt-2">
+      <main className="app-body px-4 pt-1.5">
         {tab === 0 && (
           <>
             {/* Hero Balance Card */}
@@ -260,25 +274,29 @@ export function TmaStorefrontDemo() {
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(110,168,204,0.28),transparent_55%),linear-gradient(200deg,rgba(255,255,255,0.06)_0%,rgba(0,0,0,0.3)_45%,rgba(0,0,0,0.78)_100%)]" />
               <div className="tma-glass-border tma-glass-border--muted" aria-hidden="true" />
               <div className="relative flex h-full flex-col justify-between">
-                <div className="flex items-center justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleTabSelect(2)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4da6ff] text-xs font-bold text-white shadow-[var(--shadow-stack)]"
-                  >
-                    UI
-                  </button>
+                <div className="flex items-start justify-between">
+                  <span className="text-[17px] font-bold tracking-[-0.02em] text-white">
+                    {variant === "striver" ? "StriverAI Shop" : ""}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-[26px] w-[26px] items-center justify-center rounded-full bg-white/15 text-xs">🖼</span>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectTab(3)}
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4da6ff] text-xs font-bold text-white shadow-[var(--shadow-stack)]"
+                    >
+                      UI
+                    </button>
+                  </div>
                 </div>
                 <div>
-                  <p className="text-xs text-[var(--ui-text-2)]">Баланс</p>
+                  <p className="text-[11px] font-semibold tracking-wider text-white/70 uppercase">Баланс</p>
                   <div className="mt-1 flex items-center gap-2.5">
-                    <span key={currency} className="tma-digit-in text-[28px] font-bold leading-none">
-                      {currency === "RUB" ? "0 ₽" : "$0"}
-                    </span>
+                    <span className="text-[28px] font-bold leading-none text-white">0 ₽</span>
                     <button
                       type="button"
                       aria-label="Пополнить баланс"
-                      className="flex h-[26px] w-[26px] items-center justify-center rounded-full bg-white/15 text-sm font-semibold text-white transition-transform active:scale-95"
+                      className="flex h-[26px] w-[26px] items-center justify-center rounded-full bg-white/15 text-sm font-semibold text-white active:scale-95"
                     >
                       +
                     </button>
@@ -287,7 +305,7 @@ export function TmaStorefrontDemo() {
               </div>
             </section>
 
-            {/* 2x2 Category / Product Grid */}
+            {/* 2x2 bg-tile Product Grid */}
             <section className="mt-2.5 grid grid-cols-2 gap-2.5">
               {PRODUCTS.map((item) => (
                 <button
@@ -298,26 +316,28 @@ export function TmaStorefrontDemo() {
                     setClosingSheet(false);
                     setQty(1);
                   }}
-                  className="animate-fade-up relative grid w-full min-w-0 grid-rows-[52px_36px_auto] content-start gap-y-2 rounded-[22px] bg-[var(--color-tile)] p-3 text-left ring-1 ring-white/[0.06] transition-transform active:scale-[0.97] [clip-path:inset(0_round_22px)]"
+                  className="animate-fade-up relative grid w-full min-w-0 grid-rows-[58px_36px_auto] content-start gap-y-2.5 rounded-[22px] bg-[var(--color-tile)] p-3 text-left ring-1 ring-white/[0.06] transition-transform active:scale-[0.97] [clip-path:inset(0_round_22px)]"
                 >
                   <div className="flex items-start justify-between">
                     <span
-                      className="h-9 w-9 rounded-full"
+                      className="h-10 w-10 rounded-full"
                       style={{ background: `radial-gradient(circle, ${item.accent}44, ${item.accent}18)` }}
                     />
                     {item.badge && (
-                      <span className="rounded-full bg-[var(--color-surface)] px-2 py-0.5 text-[10px] font-bold text-[var(--color-ink)]">
+                      <span className="rounded-full bg-[var(--color-surface)] px-2.5 py-0.5 text-[10px] font-bold text-[var(--color-ink)]">
                         {item.badge}
                       </span>
                     )}
                   </div>
-                  <span className="self-end text-[14px] font-semibold leading-snug text-[var(--color-ink)]">
+                  <span className="self-start text-[13.5px] font-semibold leading-snug text-[var(--color-ink)]">
                     {item.title}
                   </span>
                   <div>
                     <div className="flex items-baseline justify-between text-xs">
-                      <span className="font-bold text-[var(--color-ink)]">{item.priceLabel}</span>
-                      <span className={item.lowStock ? "font-semibold text-[var(--color-warning)]" : "text-[var(--ui-hint)]"}>
+                      <span className={`font-bold ${item.progress === 0 ? "text-[var(--color-ink-faint)]" : "text-[var(--color-ink)]"}`}>
+                        {item.priceLabel}
+                      </span>
+                      <span className={item.lowStock ? "font-semibold text-[var(--color-warning)]" : "text-[var(--color-ink-faint)]"}>
                         {item.stockLabel}
                       </span>
                     </div>
@@ -336,97 +356,97 @@ export function TmaStorefrontDemo() {
 
         {tab === 1 && (
           <section className="animate-fade-up flex min-h-[55dvh] flex-col items-center justify-center text-center">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[var(--ui-card)] text-2xl ring-1 ring-white/[0.06]">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[var(--color-tile)] text-2xl ring-1 ring-white/[0.06]">
               🛍
             </div>
-            <p className="mt-3 text-[15px] text-[var(--ui-hint)]">Покупок пока нет</p>
+            <p className="mt-3 text-[15px] text-[var(--color-ink-dim)]">Здесь будут ваши покупки</p>
           </section>
         )}
 
         {tab === 2 && (
-          <section className="animate-fade-up relative flex flex-col gap-3 pb-6">
-            <div className="relative flex flex-col items-center pt-5 pb-2 text-center">
-              <div className="tma-profile-glow" aria-hidden="true" />
-              <div className="absolute top-6 left-[calc(50%+64px)] h-12 w-12" style={{ ["--glow" as string]: "#4fb772" }}>
-                <span className="tma-halo" aria-hidden="true" />
-                <span className="tma-spark" style={{ top: "6%", left: "2%" }} />
-                <span className="tma-spark" style={{ top: "72%", right: "-2%", animationDelay: "1.1s" }} />
-                <span className="tma-halo-item flex h-full w-full items-center justify-center text-xl">✦</span>
-              </div>
-              <div className="flex h-[104px] w-[104px] items-center justify-center rounded-full bg-[#4da6ff] text-[34px] font-bold text-white shadow-[var(--shadow-card)]">
+          <section className="animate-fade-up flex flex-col items-center pt-6 text-center">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[var(--color-surface)] text-2xl">✦</div>
+            <h2 className="mt-3 text-2xl font-bold">StriverAI Shop</h2>
+            <p className="text-sm text-[var(--color-ink-dim)]">магазин цифровых товаров</p>
+            <div className="mt-5 grid w-full max-w-xs grid-cols-4 gap-3 text-xs text-[var(--color-ink-dim)]">
+              {["Канал", "YouTube", "На чай", "Саппорт"].map((item) => (
+                <div key={item} className="flex flex-col items-center gap-1.5">
+                  <span className="h-12 w-12 rounded-full bg-[var(--color-tile)] ring-1 ring-white/[0.06]" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {tab === 3 && (
+          <section className="animate-fade-up relative flex flex-col gap-2.5 pb-6">
+            <div className="relative flex flex-col items-center pt-5 pb-3 text-center">
+              {variant === "striver" ? (
+                <div className="tma-avatar-backdrop" aria-hidden="true">
+                  <div className="h-full w-full scale-125 bg-[radial-gradient(circle_at_50%_20%,rgba(77,166,255,0.45),rgba(17,24,39,0.25)_55%,transparent_80%)] blur-[44px]" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--color-base)]/40 to-[var(--color-base)]" />
+                </div>
+              ) : (
+                <div className="tma-profile-glow" aria-hidden="true" />
+              )}
+
+              <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#4da6ff] text-[32px] font-bold text-white shadow-[var(--shadow-card)]">
                 UI
               </div>
-              <h2 className="mt-3 text-[28px] font-bold tracking-[-0.02em]">Demo User</h2>
-              <p className="text-[15px] text-[var(--ui-hint)]">@demo_handle</p>
-              <button
-                type="button"
-                className="tma-frosted-pill mt-3 inline-flex items-center gap-1.5 px-4 py-2 text-[15px] font-semibold text-[var(--ui-hint)] transition-transform active:scale-95"
-              >
-                <span>Баланс:</span>
-                <span className="font-bold text-[var(--ui-text)]">{currency === "RUB" ? "0 ₽" : "$0"}</span>
-                <span>›</span>
+              <h2 className="mt-3 text-[28px] font-bold tracking-[-0.03em]">Demo User</h2>
+              <p className="text-[15px] text-[var(--color-ink-dim)]">@demo_handle</p>
+              <button type="button" className="tma-frosted-pill mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 text-[15px] font-semibold">
+                <span className="text-white/70">Баланс:</span>
+                <span>0 ₽</span>
+                <span className="text-white/50">›</span>
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
-              <button type="button" className="h-[58px] rounded-[22px] bg-[var(--ui-card)] text-[15px] font-semibold ring-1 ring-white/[0.05] active:scale-[0.97]">
+              <button type="button" className="h-14 rounded-[22px] bg-[var(--color-tile)] text-[15px] font-semibold ring-1 ring-white/[0.05] active:scale-[0.97]">
                 Пополнить
               </button>
-              <button type="button" className="h-[58px] rounded-[22px] bg-[var(--ui-card)] text-[15px] font-semibold ring-1 ring-white/[0.05] active:scale-[0.97]">
-                Поддержка
+              <button type="button" className="h-14 rounded-[22px] bg-[var(--color-tile)] text-[15px] font-semibold ring-1 ring-white/[0.05] active:scale-[0.97]">
+                {variant === "striver" ? "Передать" : "Поддержка"}
               </button>
             </div>
 
-            <div className="rounded-[26px] bg-[var(--ui-card)] p-4 ring-1 ring-white/[0.05]">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs text-[var(--ui-hint)]">Уровень 1</p>
-                  <p className="text-[20px] font-bold tracking-[-0.02em]">Новичок</p>
-                </div>
-                <span className="rounded-full bg-[var(--ui-card-raised)] px-3 py-1 text-xs font-semibold text-[var(--ui-text-2)]">
-                  без скидки
-                </span>
-              </div>
-              <div className="tma-xp-track mt-3">
-                <i className="tma-xp-fill" style={{ width: "36%" }} />
-              </div>
-              <div className="mt-2 flex justify-between text-xs text-[var(--ui-hint)]">
-                <span>36 из 100 опыта</span>
-                <span>дальше скидка 1%</span>
-              </div>
-            </div>
-
+            {/* 2x2 Bento Stats Grid */}
             <div className="grid grid-cols-2 gap-2.5">
               <div className="rounded-[20px] bg-[var(--color-tile)] p-3.5 ring-1 ring-white/[0.05]">
-                <p className="text-xs text-[var(--ui-hint)]">Покупок</p>
+                <p className="text-xs text-[var(--color-ink-dim)]">Покупок</p>
                 <p className="mt-1 text-2xl font-bold">0</p>
+                <p className="mt-0.5 text-[11px] text-[var(--color-ink-faint)]">за 30 дней — ни одной</p>
               </div>
               <div className="rounded-[20px] bg-[var(--color-tile)] p-3.5 ring-1 ring-white/[0.05]">
-                <p className="text-xs text-[var(--ui-hint)]">Потрачено</p>
+                <p className="text-xs text-[var(--color-ink-dim)]">Потрачено</p>
                 <p className="mt-1 text-2xl font-bold">0 ₽</p>
+                <p className="mt-0.5 text-[11px] text-[var(--color-ink-faint)]">пока без покупок</p>
               </div>
-            </div>
-
-            <div className="flex items-center justify-between rounded-[22px] bg-[var(--ui-card)] px-4 py-3 ring-1 ring-white/[0.05]">
-              <div>
-                <p className="text-sm font-semibold">Ваш ID</p>
-                <p className="text-xs text-[var(--ui-hint)]">нужен для поддержки</p>
+              <div className="rounded-[20px] bg-[var(--color-tile)] p-3.5 ring-1 ring-white/[0.05]">
+                <p className="text-xs text-[var(--color-ink-dim)]">С нами</p>
+                <p className="mt-1 text-2xl font-bold">1 день</p>
+                <p className="mt-0.5 text-[11px] text-[var(--color-ink-faint)]">новичок</p>
               </div>
               <button
                 type="button"
                 onClick={copyId}
-                data-done={copiedId ? "true" : undefined}
-                className="tma-id-pill inline-flex h-10 items-center gap-2 rounded-[14px] bg-[var(--ui-card-raised)] px-3.5 text-sm font-semibold"
+                className="rounded-[20px] bg-[var(--color-tile)] p-3.5 text-left ring-1 ring-white/[0.05] active:scale-[0.97]"
               >
-                <span>100042</span>
-                <span>{copiedId ? "✓" : "⧉"}</span>
+                <div className="flex items-center justify-between text-xs text-[var(--color-ink-dim)]">
+                  <span>ID</span>
+                  <span className={copiedId ? "text-[var(--ui-confirm)]" : ""}>{copiedId ? "✓" : "⧉"}</span>
+                </div>
+                <p className="mt-1 text-xl font-bold tabular-nums">100042</p>
+                <p className="mt-0.5 text-[11px] text-[var(--color-ink-faint)]">нужен для поддержки</p>
               </button>
             </div>
           </section>
         )}
       </main>
 
-      {/* Open + Close Animated Product Detail Bottom Sheet */}
+      {/* Open + Close Animated .rich-quote Product Detail Sheet */}
       {selected && (
         <div
           className={`fixed inset-0 z-[120] flex items-end justify-center bg-[var(--scrim)] backdrop-blur-sm ${
@@ -455,7 +475,7 @@ export function TmaStorefrontDemo() {
                 type="button"
                 aria-label="Закрыть"
                 onClick={closeSheet}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.08] text-lg text-[var(--ui-text)] transition-transform active:scale-90"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.08] text-lg text-[var(--ui-text)] active:scale-90"
               >
                 ×
               </button>
@@ -480,7 +500,7 @@ export function TmaStorefrontDemo() {
               <button
                 type="button"
                 data-shine="true"
-                className="h-12 flex-1 rounded-full bg-[var(--color-cta)] text-[15px] font-semibold text-[var(--color-cta-ink)] transition-transform active:scale-[0.98]"
+                className="h-12 flex-1 rounded-full bg-[var(--color-cta)] text-[15px] font-semibold text-[var(--color-cta-ink)] active:scale-[0.98]"
               >
                 Купить · {selected.price * qty} ₽
               </button>
@@ -489,43 +509,92 @@ export function TmaStorefrontDemo() {
         </div>
       )}
 
-      {/* Original Sherdrop Glass Dock + Stretch & Pill Tint-Shift on Drag/Switch */}
-      <div className="tma-dock">
-        <nav
-          ref={dockRef}
-          className="tma-dock-bar"
-          aria-label="Навигация"
-          style={{ ["--n" as string]: TABS.length, ["--i" as string]: plateIndex }}
-          onPointerDown={handleDockPointerDown}
-          onPointerMove={handleDockPointerMove}
-          onPointerUp={handleDockPointerEnd}
-          onPointerCancel={handleDockPointerEnd}
-        >
-          <span
-            aria-hidden="true"
-            className={`tma-dock-plate ${plateStretching ? "is-stretching" : ""} ${
-              dragProgress !== null ? "is-dragging" : ""
-            }`}
-          />
-          {TABS.map(({ id, label, Icon }) => {
-            const isActive = activeVisualTab === id;
-            return (
+      {/* Dock Variation Renderer: Striver 3+1 (Default) vs Sherdrop Unified */}
+      {variant === "striver" ? (
+        <nav className="striver-dock-wrap" aria-label="Навигация">
+          <div className="striver-dock-row" data-compact={scrolled ? "true" : undefined}>
+            <div className="striver-dock-pill">
+              <div className="striver-dock-glass" aria-hidden="true" />
+              <div
+                ref={dockRef}
+                className="striver-dock-grid"
+                onPointerDown={handleDockPointerDown}
+                onPointerMove={handleDockPointerMove}
+                onPointerUp={handleDockPointerEnd}
+                onPointerCancel={handleDockPointerEnd}
+              >
+                <div
+                  aria-hidden="true"
+                  className={`striver-dock-selector ${pillVisible ? "opacity-100" : "opacity-0"} ${
+                    pillStretching ? "is-stretching" : ""
+                  } ${dragProgress !== null ? "is-dragging" : ""}`}
+                  style={{ transform: `translate3d(${currentSlideIdx * 100}%, 0, 0)` }}
+                >
+                  <div className="striver-dock-selector-inner" />
+                </div>
+
+                {STRIVER_TABS.map(({ id, label, Icon }) => {
+                  const isActive = tab === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-label={label}
+                      onClick={() => handleSelectTab(id)}
+                      className={`striver-dock-btn ${isActive ? "active" : ""}`}
+                    >
+                      <Icon />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Detached Circular Profile Button */}
+            <button
+              type="button"
+              aria-label="Профиль"
+              onClick={() => handleSelectTab(3)}
+              className={`striver-dock-profile ${tab === 3 ? "active" : ""}`}
+            >
+              <span className="striver-dock-glass" aria-hidden="true" />
+              <span className="relative z-10"><ProfileIcon /></span>
+            </button>
+          </div>
+        </nav>
+      ) : (
+        <div className="tma-dock">
+          <nav
+            ref={dockRef}
+            className="tma-dock-bar"
+            aria-label="Навигация"
+            style={{ ["--n" as string]: SHERDROP_TABS.length, ["--i" as string]: currentSlideIdx }}
+            onPointerDown={handleDockPointerDown}
+            onPointerMove={handleDockPointerMove}
+            onPointerUp={handleDockPointerEnd}
+            onPointerCancel={handleDockPointerEnd}
+          >
+            <span
+              aria-hidden="true"
+              className={`tma-dock-plate ${pillStretching ? "is-stretching" : ""} ${
+                dragProgress !== null ? "is-dragging" : ""
+              }`}
+            />
+            {SHERDROP_TABS.map(({ id, label, Icon }) => (
               <button
                 key={id}
                 type="button"
-                onClick={() => handleTabSelect(id)}
-                className={`tma-dock-tab ${isActive ? "active" : ""}`}
+                onClick={() => handleSelectTab(id)}
+                className={`tma-dock-tab ${tab === id ? "active" : ""}`}
                 aria-label={label}
               >
-                <span className="tma-dock-icon">
-                  <Icon />
-                </span>
+                <span className="tma-dock-icon"><Icon /></span>
                 <span className="tma-dock-label">{label}</span>
               </button>
-            );
-          })}
-        </nav>
-      </div>
+            ))}
+          </nav>
+        </div>
+      )}
     </div>
   );
 }

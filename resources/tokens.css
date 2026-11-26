@@ -1,46 +1,20 @@
-/* Sherdrop (sher.wtf) + Striver Shop (.sv) OLED Tokens + Original Glass Dock with Stretch Physics */
+/* StriverAI Shop (strivershop.ru) Primary + Sherdrop (sher.wtf) OLED Tokens & Docks */
 
 :root {
   color-scheme: dark;
   --shell-height: 100dvh;
   --side-padding: 16px;
   --head-h: 56px;
-  --content-inset-top: calc(env(safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --content-inset-top: calc(var(--safe-top) + var(--tg-content-safe-area-inset-top, 0px));
 
   /* Typography */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter Variable", "Segoe UI", Roboto, sans-serif;
   --rounded-stack: "Google Sans", "SF Pro Rounded", ui-rounded, -apple-system, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Shell surface tokens */
-  --ui-bg: #000000;
-  --ui-card: #121212;
-  --ui-card-raised: #252525;
-  --sheet-bg: #141414;
-  --sheet-card: #1f1f1f;
-  --ui-text: #ededed;
-  --ui-text-2: #bababa;
-  --ui-hint: #8c8c8c;
-  --ui-separator: #8c8c8c33;
-  --ui-destructive: #e5484d;
-  --ui-confirm: #4fb772;
-  --ui-star: #efb146;
-  --toast-background: #242424f0;
-  --toast-text: #ededed;
-
-  /* Force-override Telegram WebApp theme colors to preserve OLED black */
-  --tg-theme-bg-color: var(--ui-bg) !important;
-  --tg-theme-secondary-bg-color: var(--ui-bg) !important;
-  --tg-theme-section-bg-color: var(--ui-card) !important;
-  --tg-theme-bottom-bar-bg-color: var(--ui-card) !important;
-  --tg-theme-section-separator-color: var(--ui-separator) !important;
-  --tg-theme-text-color: var(--ui-text) !important;
-  --tg-theme-subtitle-text-color: var(--ui-hint) !important;
-  --tg-theme-hint-color: var(--ui-hint) !important;
-  --tg-theme-section-header-text-color: var(--ui-hint) !important;
-  --tg-theme-accent-text-color: var(--ui-text) !important;
-
-  /* Storefront (.sv) Tailwind v4 tokens */
+  /* Storefront (.sv) Primary Tailwind v4 Tokens (StriverAI Shop + Sherdrop subviews) */
   --color-base: #000000;
   --color-nav: #18181bd1;
   --color-nav-pill: #ffffff12;
@@ -61,12 +35,42 @@
   --color-ink: #f3f3f3;
   --color-ink-dim: #9a9a9a;
   --color-ink-faint: #616161;
+  --color-tab-active: #ededed;
+  --color-tab-idle: #9a9a9a;
   --color-strong: #ffffff;
   --color-cta: #f3f3f3;
   --color-cta-ink: #111111;
   --color-link: #8ab4f8;
   --color-danger: #ff4d4f;
   --color-warning: #f5a623;
+
+  /* Shell Tokens (Sherdrop) */
+  --ui-bg: #000000;
+  --ui-card: #121212;
+  --ui-card-raised: #252525;
+  --sheet-bg: #141414;
+  --sheet-card: #1f1f1f;
+  --ui-text: #ededed;
+  --ui-text-2: #bababa;
+  --ui-hint: #8c8c8c;
+  --ui-separator: #8c8c8c33;
+  --ui-destructive: #e5484d;
+  --ui-confirm: #4fb772;
+  --ui-star: #efb146;
+  --toast-background: #242424f0;
+  --toast-text: #ededed;
+
+  /* Force-override Telegram WebApp theme colors to preserve OLED black */
+  --tg-theme-bg-color: var(--color-base) !important;
+  --tg-theme-secondary-bg-color: var(--color-base) !important;
+  --tg-theme-section-bg-color: var(--ui-card) !important;
+  --tg-theme-bottom-bar-bg-color: var(--ui-card) !important;
+  --tg-theme-section-separator-color: var(--ui-separator) !important;
+  --tg-theme-text-color: var(--ui-text) !important;
+  --tg-theme-subtitle-text-color: var(--ui-hint) !important;
+  --tg-theme-hint-color: var(--ui-hint) !important;
+  --tg-theme-section-header-text-color: var(--ui-hint) !important;
+  --tg-theme-accent-text-color: var(--ui-text) !important;
 
   /* Elevation */
   --scrim: #0000008c;
@@ -77,15 +81,155 @@
 }
 
 .app-body {
-  padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(110px + var(--safe-bottom));
 }
 
-/* Original Sherdrop Glass Dock Look + Quark Stretch & Tint-Shift Motion */
+/* ============================================================================
+   VARIATION A (PRIMARY): StriverAI Shop 3+1 Glass Dock + Stretch & Tint-Shift
+   ============================================================================ */
+.striver-dock-wrap {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  padding: 8px 20px calc(var(--safe-bottom) + 12px);
+  pointer-events: none;
+}
+
+.striver-dock-row {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 24rem;
+  transform-origin: 50% 100%;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.striver-dock-row[data-compact="true"] {
+  transform: scale(0.84);
+}
+
+.striver-dock-pill {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 4px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-nav);
+}
+
+.striver-dock-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-nav);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  pointer-events: none;
+}
+
+.striver-dock-grid {
+  --n: 3;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  touch-action: none;
+  user-select: none;
+}
+
+.striver-dock-selector {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: calc(100% / var(--n));
+  pointer-events: none;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+  will-change: transform;
+}
+
+.striver-dock-selector.is-dragging {
+  transition-duration: 0ms;
+}
+
+.striver-dock-selector-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-nav-pill);
+  transition:
+    transform 240ms cubic-bezier(0.32, 1.25, 0.5, 1),
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+/* Stretch + subtle brightening tint under the pill during drag/switch */
+.striver-dock-selector.is-stretching .striver-dock-selector-inner {
+  transform: scaleX(1.08) scaleY(0.94);
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.striver-dock-btn {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-tab-idle);
+  cursor: pointer;
+  transition: transform 150ms ease, color 180ms ease;
+}
+
+.striver-dock-btn:active {
+  transform: scale(0.92);
+}
+
+.striver-dock-btn.active {
+  color: var(--color-tab-active);
+}
+
+.striver-dock-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 999px;
+  color: var(--color-tab-idle);
+  box-shadow: var(--shadow-nav);
+  cursor: pointer;
+  transition: transform 160ms ease, color 180ms ease;
+}
+
+.striver-dock-profile:active {
+  transform: scale(0.92);
+}
+
+.striver-dock-profile.active {
+  color: var(--color-tab-active);
+}
+
+/* ============================================================================
+   VARIATION B: Sherdrop Unified Labeled Glass Pill + Stretch & Tint-Shift
+   ============================================================================ */
 .tma-dock {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  bottom: max(14px, var(--safe-bottom));
   z-index: 10;
   display: flex;
   justify-content: center;
@@ -118,7 +262,6 @@
   --icon: 26px;
 }
 
-/* Active Pill Plate: keeps Sherdrop #252525 look at rest, stretches + shifts tint while dragging/sliding */
 .tma-dock-plate {
   position: absolute;
   top: 4px;
@@ -172,34 +315,21 @@
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    color 0.2s ease,
-    height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
-    gap 0.3s ease;
+  transition: color 0.2s ease, height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1), gap 0.3s ease;
 }
 
-.tma-dock-tab.active {
-  color: var(--ui-text);
-}
+.tma-dock-tab.active { color: var(--ui-text); }
 
 .tma-dock-icon {
   display: grid;
   place-items: center;
   width: var(--icon);
   height: var(--icon);
-  transition:
-    transform 0.22s cubic-bezier(0.34, 1.35, 0.64, 1),
-    width 0.42s cubic-bezier(0.32, 1.25, 0.5, 1),
-    height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1);
+  transition: transform 0.22s cubic-bezier(0.34, 1.35, 0.64, 1), width 0.42s cubic-bezier(0.32, 1.25, 0.5, 1), height 0.42s cubic-bezier(0.32, 1.25, 0.5, 1);
 }
 
-.tma-dock-tab:active .tma-dock-icon {
-  transform: scale(0.92);
-}
-
-.tma-dock-tab.active .tma-dock-icon {
-  transform: scale(1.06) translateY(-1px);
-}
+.tma-dock-tab:active .tma-dock-icon { transform: scale(0.92); }
+.tma-dock-tab.active .tma-dock-icon { transform: scale(1.06) translateY(-1px); }
 
 .tma-dock-label {
   white-space: nowrap;
@@ -209,24 +339,21 @@
   transition: max-height 0.3s ease, opacity 0.2s ease;
 }
 
-.tma-dock-bar[data-compact="true"] .tma-dock-tab {
-  gap: 0;
-}
+.tma-dock-bar[data-compact="true"] .tma-dock-tab { gap: 0; }
+.tma-dock-bar[data-compact="true"] .tma-dock-label { opacity: 0; max-height: 0; }
 
-.tma-dock-bar[data-compact="true"] .tma-dock-label {
-  opacity: 0;
-  max-height: 0;
-}
-
+/* Android / Lite Mode No-Blur Fallbacks */
 [data-lite="true"] .tma-dock-bar,
-[data-os="android"] .tma-dock-bar {
+[data-os="android"] .tma-dock-bar,
+[data-os="android"] .striver-dock-glass {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: #121212f5;
+  background: #141416;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tma-dock-plate {
+  .tma-dock-plate,
+  .striver-dock-selector {
     transition: none;
   }
 }

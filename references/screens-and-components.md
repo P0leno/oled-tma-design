@@ -1,56 +1,47 @@
-# Screens, Card Anatomy & Glass Dock (`394×757`)
+# Screens, Variations & Card Anatomy (`394×757`)
+
+**Primary Base: `strivershop.ru` (StriverAI Shop)** · **Secondary Variation: `sher.wtf` (Sherdrop)**
 
 ---
 
-## 1. Original Sherdrop Glass Dock + Stretch & Tint-Shift Motion
+## 1. Bottom Dock Variations
 
-Preserves **`sher.wtf`'s exact glass look** (`_bar_a4jor_12` / `_plate_a4jor_35` in `resources/tokens.css`) while adding **stretch/drag transition + subtle tint-shift under the pill**:
+### A. `striver` *(Default — 3+1 Glass Dock + Voice Orb)*
+- Fixed container `.striver-dock-wrap` (`px-5 pb-[calc(var(--safe-bottom)+12px)]`, `max-w-sm`, `gap-2`).
+- Left `flex-1` pill (`.striver-dock-pill`): frosted `bg-nav` (`#18181bd1`) + `backdrop-blur-xl` + `1px solid rgba(255,255,255,0.04)` + `shadow-[var(--shadow-nav)]`, optional 3D `snowdust` drifts on top (`radius: 32, height: 19`).
+  - Contains 3 icon-only tabs (`Товары`, `Покупки`, `О шопе`, `h-14`, `27px` icons) with pointer-scrubbing (`onPointerDown/Move/Up`), sliding `.striver-dock-selector`, and `.is-stretching` (`scaleX(1.08) scaleY(0.94)` + brightening pill tint `rgba(255,255,255,0.18)`).
+- Right detached circular `Профиль` button (`64×64`, `.striver-dock-profile`) sharing the same frosted `bg-nav` surface.
+- On scroll (`compact`), the entire dock scales smoothly to `0.84` (`380ms cubic-bezier(0.22, 1, 0.36, 1)`).
+- Floating `56×56` Voice Assistant orb hovers above the right Profile button (`bottom ~90px, right 20px`) on Home `/`.
 
-1. **Glass Pill (`.tma-dock-bar`)**: Centered floating capsule (`bottom: max(14px, env(safe-area-inset-bottom))`), `background: #12121299`, `backdrop-filter: blur(12px)`, `border-top: 1px solid #ffffff0d`, `border-radius: 999px`, `padding: 4px`. Cells `--cw: min(92px, calc((100vw - 32px) / var(--n)))`, `--ch: 60px` (`[data-compact="true"]` collapses to `46px` and hides labels). No bottom fade curtain underneath.
-2. **Active Pill Plate (`.tma-dock-plate`)**:
-   - **At rest**: `background: var(--ui-card-raised)` (`#252525`).
-   - **While sliding or dragging (`.is-stretching` / `.is-dragging`)**: stretches `scaleX(1.08) scaleY(0.95)` over `0.42s cubic-bezier(0.32, 1.25, 0.5, 1)` and **shifts the tint under the pill** to `rgba(255, 255, 255, 0.16)` with soft sheen (`inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 18px rgba(255, 255, 255, 0.08)`), easing smoothly back to `#252525` once settled.
-   - Supports pointer scrubbing (`onPointerDown` / `onPointerMove` / `onPointerUp`) to drag the pill across tabs and snap on release.
-3. **Tab Item (`.tma-dock-tab`)**: `active` icon lifts `scale(1.06) translateY(-1px)`, press squishes `scale(0.92)`, and triggers `Telegram.WebApp.HapticFeedback.selectionChanged()`. *(Striver variant detaches Profile into a circular button right of the pill.)*
+### B. `sherdrop` *(Unified 3-Tab Glass Pill)*
+- Single `.tma-dock-bar` (`#12121299`, `backdrop-filter: blur(12px)`, `border-top: 1px solid #ffffff0d`, `--cw: min(92px, ...)`, `--ch: 60px`, labeled tabs `каталог · покупки · профиль`).
+- Resting plate `#252525`, stretches `scaleX(1.08) scaleY(0.95)` + shifts tint to `rgba(255,255,255,0.16)` while dragging/switching; `[data-compact="true"]` shrinks height to `46px` without labels.
 
 ---
 
 ## 2. Exact Card Anatomy Inside Every Menu
 
-### A. `2×2` Grid Product / Category Tile (`Home`, `SMS`, `Mail`, `AI Grid`)
-- **Container**: `grid w-full min-w-0 grid-rows-[52px_36px_auto] content-start gap-y-2 rounded-[22px] bg-[#151517] p-3 text-left ring-1 ring-white/[0.06] transition-transform active:scale-[0.97] [clip-path:inset(0_round_22px)]`.
-- **Row 1 (`52px`)**: Left `36×36` icon/sticker (`rounded-full` soft glow) + Top-right optional `NEW` badge (`bg-[#232327] px-2 py-0.5 rounded-full text-[10px] font-bold`) or crimson `Популярное ♥` badge (`rgba(229,72,77,0.16)` + `#ff6b72`).
+### A. `2×2` Grid Product / Category Tile (`Home`, `Category`, `Purchases Suggestions`)
+- **Container**: `grid w-full min-w-0 grid-rows-[58px_36px_auto] content-start gap-y-2.5 rounded-[22px] bg-[#151517] p-3 text-left ring-1 ring-white/[0.06] transition-transform active:scale-[0.97] [clip-path:inset(0_round_22px)]`.
+- **Row 1 (`58px`)**: Left `36–44px` animated emoji/brand icon + Top-right `NEW` pill (`bg-[#232327] px-2.5 py-0.5 rounded-full text-[11px] font-bold`).
 - **Row 2 (`36px`)**: 1–2 line title (`14px` semibold, `#f3f3f3`, `leading-snug`).
-- **Row 3 (`auto`)**: Left `от X ₽` (`14px` bold) + Right stock (`1093 шт` muted `#8c8c8c`, `4 шт` amber `#f5a623`, `нэту` muted, or `∞`) + bottom `2px` progress bar (`bg-[#303036]` track, white/amber active fill).
-- **Out-of-stock / Cutout variant**: Dimmed price text + corner `.webp` sticker anchored bottom-right (`[clip-path:inset(0_round_22px)]` prevents bleed).
+- **Row 3 (`auto`)**: Left `от X ₽` / `699 ₽` (`15px` bold, tabular-nums) + Right stock (`4 шт` amber `#f5a623`, `нэту` muted `#616161`, `∞` muted) + `2px` bottom stock bar (`bg-[#303036]` track, amber/white fill).
+- **Cutout Sticker Overlay**: Out-of-stock or hyped items anchor a cutout `.webp` sticker (`right-0 bottom-0`), cleanly clipped by `[clip-path:inset(0_round_22px)]`.
 
-### B. Wide Horizontal Menu Card (`Checker Banner`, `Single-Plan AI`, `Referral`, `Category Link`)
-- **Container**: Full-width (`col-span-full`), `rounded-[22px]`, `bg-[#121212]` / `#151517`, `p-3.5`–`p-4`, `flex items-center gap-3`, `ring-1 ring-white/[0.05]`, `active:scale-[0.98]`.
-- **Slots**: Left `40×40` sticker/icon → Center `flex-1 min-w-0` title (`15px` semibold) + 1-line truncated subtitle (`12.5px` `#8c8c8c`) → Right `32×32` circular `→` button (`bg-white/[0.08]`) OR right-aligned price + stock stack (`2 303 ₽` / `6 шт`).
+### B. Wide Horizontal Cards (`Category Link`, `Checker`, `Referral`, `Out-of-Stock Featured`)
+- Full-width (`col-span-full`), `rounded-[22px]`, `bg-[#151517]` / `#121212`, `p-3.5`–`p-4`, `flex items-center gap-3`, `active:scale-[0.98]`: left `40×40` icon, center title + 1-line truncated subtitle (`#9a9a9a`), right `→` / `›` chevron or price + stock stack.
 
-### C. Grouped Settings / Info / Specs List (`.st-list`)
-- **Container**: Single `rounded-[24px]`–`26px` card (`bg-[#121212]` or `#1f1f1f` inside sheets), `overflow: hidden`.
-- **Rows**: `min-height: 60–64px`, `padding: 10px 16px 10px 14px`, separated by `1px solid #8c8c8c33` (`border-top` on `.line + .line`).
-- **Left**: `36×36` or `40×40` circular icon (`bg-[#252525]`). **Center**: Label (`15–16px` medium) + optional muted subtext (`13px`). **Right**: Tabular-nums value (`19px` bold), `?` info circle, `›` chevron, or green-morphing ID copy pill (`rounded-[14px] h-10 bg-[#252525]`).
+### C. Rich Info Callout Cards (`.rich-quote` in Product Sheets)
+- `relative overflow-hidden rounded-2xl bg-[#ffffff09] p-3 pl-4 text-sm` with a `4px` left vertical `.rich-quote-bar` (`repeating-linear-gradient(-55deg, #8f8f93 0 5px, #6f6f73 5px 10px, #515155 10px 15px)`), emoji + bold heading (`Что входит:`, `Как получить?`, `Как активировать?`) + body (`#bababa`).
 
-### D. Rich Info Callout Cards (`.rich-quote` in Product Sheets)
-- **Container**: `relative overflow-hidden rounded-2xl bg-[#ffffff09] p-3 pl-4 text-sm`.
-- **Left Accent Bar**: `4px` wide `.rich-quote-bar` (`repeating-linear-gradient(-55deg, #8f8f93 0 5px, #6f6f73 5px 10px, #515155 10px 15px)`).
-- **Content**: Emoji (`16px`) + bold heading (`Что входит:`, `Как получить?`, `Как активировать?`) + body (`#bababa`, `13.5px`, `leading-snug`).
+### D. Profile Bento `2×2` Stats (`striver`) & Loyalty Card (`sherdrop`)
+- **Striver Profile Hero**: Blurred user avatar backdrop (`scale-125 blur-[44px] opacity-70`) OR 4 concentric gift stamp rings (`r: 84/128/172/216`) + `setHeaderColor()` sync, orbiting gifts (`70ms` stagger), frosted `Баланс: 0 ₽ >` pill, 2-col `Пополнить | Передать`, **`2×2` Bento grid** (`rounded-[20px] bg-[#151517] p-3.5`: `Покупок`, `Потрачено`, `С нами`, `ID` copy), and referral card.
+- **Sherdrop Profile**: Golden `#efb14633` radial aura, flanking halo gift badges, Loyalty XP card (`8px` gradient track + `Голос за канал`), and grouped `.st-list` menu rows (`min-height: 64px`, `1px solid #8c8c8c33`).
 
-### E. Profile Bento Stats (`2×2`) & Loyalty Card
-- **Bento Stat Tile**: `rounded-[20px] bg-[#151517] p-3.5 ring-1 ring-white/[0.05]`, top label (`13px` `#8c8c8c`) + optional copy icon, `26px` bold tabular-nums figure, bottom muted note (`12px`).
-- **Loyalty Card**: `rounded-[26px] bg-[#121212] p-4`, top `52×52` icon circle + `Уровень 1 / Новичок` + right discount pill (`без скидки`), `8px` `.tma-xp-track` (`linear-gradient(90deg,#d9d9d9,#fff)`), divider + `Голос за канал` row with white pill CTA `Голосовать`.
-
-### F. Payment Method & Variant Selector Cards
-- **Variant Selector (`60+ дн` / `30+ дн`)**: Horizontal `rounded-2xl` cards (`bg-[#1f1f1f]`, `p-3`), active gets `1.5px solid #ededed` border, bold duration top + muted price below.
-- **Payment Row (`Звёзды Telegram`, `СБП`, `CryptoBot`)**: `rounded-2xl` row (`p-3.5`), `40×40` rounded icon left, method title + 1-line subtitle, white circular `✓` (`22×22`) or `›` chevron right.
-
----
-
-## 3. Screen-by-Screen Map (`sher.wtf` + `strivershop.ru`)
-1. **Login Gate (`sher.wtf`)**: `72px` logo → `28px` title → `#119af5` `48px` Telegram pill → `или` → `#ffffff17` `48px` alt pill → checkbox → fixed bottom legal links, backed by WebGL `GrainGradient`.
-2. **Home (`#/`)**: Sticky `.app-head` with `.tma-topblur` → `196px` `rounded-[28px]` wallpaper Hero balance card (`200deg` dark scrim) → `2×2` grid → Checker banner.
-3. **Catalog Subviews**: Segmented pill (`Авторег | С отлегой | Премиум`), pill search (`h-11 rounded-full bg-[#151517]`), grouped list or `2×2` grid.
-4. **Product & Topup Bottom Sheets**: `backdrop-filter: blur(6px)` `#0000008c` scrim, `34px` top radius, drag handle + circular `×`, `.rich-quote` blocks or amount input with digit-roll animation, sticky footer (`- 1 +` stepper | `[data-shine="true"]` white pill CTA | share circle).
-5. **Profile, Checker, Support, History, Tool Sheets (`Claude`, `AI Photo`, `Emoji Maker`, `Voice Overlay`)**: Scroll-blurred golden glow or blurred avatar backdrop, Bento stats, tool/OS CLI tabs, 2-col style cards, 3-col animated maker previews, FBM Voice Orb overlay.
+### E. Interactive Tool Sheets (`striver`)
+- **Claude API (`/claude`)**: Paper-textured mascot card, `.flow-dot` animated track + `steps(36,end)` pixel sprite, `$1` FX rate, expandable model accordions with copyable monospace slugs, tool/OS CLI tabs, sticky `Купить ключ · от 149 ₽` + share button.
+- **AI Photo (`/aiphoto`)**: `Создать | Редактировать` toggle, textarea + prompt chips, `2`-col `Стили` image cards.
+- **Emoji Maker (`/maker`)**: 3-step top progress bar + `3`-col animated preview grid (`С надписью`, `С буквой`).
+- **Topup (`/topup`)**: Full-screen subview (hides dock), cash sticker, oversized `0 ₽` input, 4 preset chips (`100..1 000 ₽`), `Способ оплаты` list (`СБП`, `Crypto`, `CryptoBot`), legal links footer.
+- **Voice Overlay**: Pure `#000` full-screen view, centered 5-octave FBM cloud orb, `.voice-thinking` shimmer text, and circular `Mic off` + white `×` controls.
