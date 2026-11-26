@@ -1,4 +1,4 @@
-/* Sherdrop (sher.wtf) + Striver Shop (strivershop.ru) Materials, Blur & Motion Primitives */
+/* Sherdrop (sher.wtf) + Striver Shop (strivershop.ru) Materials, Scroll Blur & Motion Primitives */
 
 /* 1. Apple Liquid Glass / Specular Border */
 .tma-glass-bg {
@@ -43,7 +43,7 @@
   background: linear-gradient(8deg, #fff0 0%, #ffffff52 35% 65%, #fff0 100%);
 }
 
-/* 2. Progressive 8-Step Top Blur (place 8 <i> children inside .tma-topblur) */
+/* 2. Scroll-Activated 8-Step Progressive Top Blur (mounts/fades when scrollY > 2) */
 .tma-topblur {
   position: fixed;
   top: 0;
@@ -53,6 +53,12 @@
   z-index: 5;
   pointer-events: none;
   overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.18s ease-out;
+}
+
+.tma-topblur[data-active="true"] {
+  opacity: 1;
 }
 
 .tma-topblur i {
@@ -81,40 +87,51 @@
 .tma-topblur i:nth-child(7) { --s: 6; --b: 12.5px; }
 .tma-topblur i:nth-child(8) { --s: 7; --b: 25px; }
 
-/* 3. Button Specular Shine Sweep */
-[data-shine="true"] {
-  position: relative;
-  overflow: hidden;
-}
-
-[data-shine="true"]::before {
-  content: "";
+/* 3. Profile Hero Glow & Blurred Avatar Backdrop */
+.tma-profile-glow {
   position: absolute;
-  inset: 0;
+  top: -80px;
+  left: 50%;
   width: 150%;
-  height: 100%;
+  height: 420px;
+  transform: translateX(-50%);
+  z-index: -1;
   pointer-events: none;
-  mix-blend-mode: soft-light;
+  background: radial-gradient(closest-side, #efb14633, #efb1460f 55%, #0000 100%);
+}
+
+.tma-avatar-backdrop {
+  position: absolute;
+  inset: 0 0 -80px 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tma-avatar-backdrop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.25);
+  filter: blur(44px);
+  opacity: 0.7;
+  transition: opacity 0.5s ease;
   will-change: transform;
-  background: linear-gradient(90deg, #fff0 0%, #ffffffd9 20%, #fff 26%, #ffffffd9 32%, #fff0 50%);
-  animation: 3s cubic-bezier(0.4, 0, 0.6, 1) infinite tma-shine-wave;
 }
 
-/* 4. Rich Quote Blocks (Striver Shop product details) */
-.rich-quote {
-  background: #ffffff09;
+.tma-frosted-pill {
+  background: #ffffff1a;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 999px;
 }
 
-.rich-quote-bar {
-  background: repeating-linear-gradient(-55deg, #8f8f93 0 5px, #6f6f73 5px 10px, #515155 10px 15px);
-}
-
-/* 5. Profile Floating Badge Halo & Twinkle */
+/* 4. Profile Floating Badge Halo, Sparks & XP Bar */
 .tma-halo {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--glow, #4fb772) 50%, transparent) 0%, transparent 68%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--glow, #efb146) 50%, transparent) 0%, transparent 68%);
   animation: 3.6s ease-in-out infinite tma-halo-pulse;
 }
 
@@ -134,7 +151,62 @@
   animation: 3s ease-in-out infinite tma-twinkle;
 }
 
-/* 6. Flow Dot & Voice Shimmer */
+.tma-xp-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ui-card-raised);
+  overflow: hidden;
+}
+
+.tma-xp-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d9d9d9, #ffffff);
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Copy-ID Spring Morph */
+.tma-id-pill {
+  transition: background-color 0.25s, color 0.25s;
+}
+.tma-id-pill[data-done="true"] {
+  color: var(--ui-confirm);
+  background: #4fb7722e;
+}
+.tma-copy-icon svg {
+  transition: opacity 0.15s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 5. Button Specular Shine Sweep */
+[data-shine="true"] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-shine="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 150%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  will-change: transform;
+  background: linear-gradient(90deg, #fff0 0%, #ffffffd9 20%, #fff 26%, #ffffffd9 32%, #fff0 50%);
+  animation: 3s cubic-bezier(0.4, 0, 0.6, 1) infinite tma-shine-wave;
+}
+
+/* 6. Rich Quote Blocks (Striver Shop product details) */
+.rich-quote {
+  background: #ffffff09;
+}
+
+.rich-quote-bar {
+  background: repeating-linear-gradient(-55deg, #8f8f93 0 5px, #6f6f73 5px 10px, #515155 10px 15px);
+}
+
+/* 7. Flow Dot & Voice Shimmer */
 .flow-dot {
   position: absolute;
   top: calc(50% - 2px);
@@ -154,12 +226,12 @@
   animation: 1.8s linear infinite tma-think-shimmer;
 }
 
-/* 7. Motion Utilities & View Transitions */
+/* 8. Motion Utilities & View Transitions */
 .animate-fade-up { animation: 0.28s cubic-bezier(0.22, 1, 0.36, 1) both tma-fade-up; }
 .animate-sheet-in { animation: 0.32s cubic-bezier(0.22, 1, 0.36, 1) both tma-sheet-in; }
 .animate-product-in { animation: 0.42s cubic-bezier(0.32, 0.72, 0, 1) both tma-product-in; }
 .animate-product-out { animation: 0.42s cubic-bezier(0.4, 0, 0.2, 1) both tma-product-out; }
-.animate-word-in { animation: 0.26s cubic-bezier(0.22, 1, 0.36, 1) both tma-word-in; }
+.animate-word-in { animation: 0.4s cubic-bezier(0.23, 1, 0.32, 1) both tma-word-in; }
 .animate-pill-shake { animation: 0.42s ease both tma-pill-shake; }
 
 ::view-transition-old(root) {
@@ -195,4 +267,5 @@
     animation: none !important;
   }
   .tma-spark { opacity: 0.6; }
+  .animate-word-in { animation-duration: 0.15s; animation-name: tma-topblur-in; }
 }
