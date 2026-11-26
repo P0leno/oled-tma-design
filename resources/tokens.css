@@ -1,0 +1,124 @@
+/* Sherdrop (sher.wtf) + Striver Shop (.sv) OLED Dark Commerce Tokens */
+
+:root {
+  color-scheme: dark;
+  --shell-height: 100dvh;
+  --side-padding: 16px;
+  --head-h: 56px;
+  --content-inset-top: calc(env(safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter Variable", "Segoe UI", Roboto, sans-serif;
+  --rounded-stack: "Google Sans", "SF Pro Rounded", ui-rounded, -apple-system, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Shell surface tokens */
+  --ui-bg: #000000;
+  --ui-card: #121212;
+  --ui-card-raised: #252525;
+  --sheet-bg: #141414;
+  --sheet-card: #1f1f1f;
+  --ui-text: #ededed;
+  --ui-text-2: #bababa;
+  --ui-hint: #8c8c8c;
+  --ui-separator: #8c8c8c33;
+  --ui-destructive: #e5484d;
+  --ui-confirm: #4fb772;
+  --ui-star: #efb146;
+  --toast-background: #242424f0;
+  --toast-text: #ededed;
+
+  /* Force-override Telegram WebApp theme colors to preserve OLED black */
+  --tg-theme-bg-color: var(--ui-bg) !important;
+  --tg-theme-secondary-bg-color: var(--ui-bg) !important;
+  --tg-theme-section-bg-color: var(--ui-card) !important;
+  --tg-theme-bottom-bar-bg-color: var(--ui-card) !important;
+  --tg-theme-section-separator-color: var(--ui-separator) !important;
+  --tg-theme-text-color: var(--ui-text) !important;
+  --tg-theme-subtitle-text-color: var(--ui-hint) !important;
+  --tg-theme-hint-color: var(--ui-hint) !important;
+  --tg-theme-section-header-text-color: var(--ui-hint) !important;
+  --tg-theme-accent-text-color: var(--ui-text) !important;
+
+  /* Storefront (.sv) Tailwind v4 tokens */
+  --color-base: #000000;
+  --color-nav: #18181bd1;
+  --color-nav-pill: #ffffff12;
+  --color-tile: #151517;
+  --color-raised: #121214;
+  --color-layer-1: #101012;
+  --color-layer-2: #0b0b0c;
+  --color-sheet: #09090a;
+  --color-surface: #232327;
+  --color-surface-2: #2c2c31;
+  --color-surface-3: #36363c;
+  --color-cell: #232327;
+  --color-chip: #1c1c1f;
+  --color-method-row: #151517;
+  --color-separator: #303036;
+  --color-border: #ffffff12;
+  --color-border-strong: #ffffff24;
+  --color-ink: #f3f3f3;
+  --color-ink-dim: #9a9a9a;
+  --color-ink-faint: #616161;
+  --color-strong: #ffffff;
+  --color-cta: #f3f3f3;
+  --color-cta-ink: #111111;
+  --color-link: #8ab4f8;
+  --color-danger: #ff4d4f;
+  --color-warning: #f5a623;
+
+  /* Elevation */
+  --scrim: #0000008c;
+  --shadow-card: 0 14px 40px #0000008c;
+  --shadow-nav: 0 10px 34px #00000073;
+  --shadow-float: 0 8px 26px #00000061;
+  --shadow-stack: 0 3px 8px #00000080;
+}
+
+[data-os="android"] {
+  --color-nav: #141416;
+}
+
+.app-body {
+  padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+}
+
+.tma-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.tma-dock-bar {
+  --cw: min(92px, calc((100vw - 32px) / var(--n, 3)));
+  --ch: 60px;
+  pointer-events: auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), var(--cw));
+  padding: 4px;
+  border-radius: 999px;
+  background: #12121299;
+  border-top: 1px solid #ffffff0d;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-nav);
+}
+
+.tma-dock-plate {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: var(--cw);
+  height: var(--ch);
+  border-radius: 999px;
+  background: var(--ui-card-raised);
+  transform: translateX(calc(var(--i, 0) * var(--cw)));
+  transition: transform 0.42s cubic-bezier(0.32, 1.25, 0.5, 1);
+}
